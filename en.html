@@ -226,11 +226,11 @@ body.talking .top{opacity:.15}
 .dlg{display:none}
 
 /* ================= ЖИЛЬЦЫ ================= */
-.residents{width:min(1240px, calc(100vw - 32px)); margin:56px auto 0}
+.residents{width:min(1260px, calc(100vw - 28px)); margin:56px auto 0}
 .sec-h{margin:0; text-align:center; font:400 clamp(28px,3.6vw,42px)/1.1 var(--display); color:#f1e6c9; letter-spacing:.05em; text-shadow:0 2px 0 rgba(0,0,0,.5)}
 .sec-sub{margin:6px auto 26px; text-align:center; color:#cdbb92; font:italic 16px var(--serif); max-width:60ch}
-.cast{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px}
-.card{position:relative; display:flex; flex-direction:column; color:var(--ink); background:#efe6cf; padding:12px 12px 16px; border-radius:2px;
+.cast{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px}
+.card{position:relative; display:flex; flex-direction:column; color:var(--ink); background:#efe6cf; padding:11px 11px 15px; border-radius:2px;
   box-shadow:0 10px 24px rgba(0,0,0,.45); transform:rotate(var(--r,0deg)); transition:transform .3s ease, box-shadow .3s ease}
 .card:not(.soon):hover,.card:focus-within{transform:rotate(0) translateY(-6px); box-shadow:0 18px 32px rgba(0,0,0,.55)}
 .card .ph{position:relative; aspect-ratio:4/5; overflow:hidden; background:#2a2620}
@@ -239,10 +239,10 @@ body.talking .top{opacity:.15}
 .card .ph .stamp{position:absolute; right:8px; bottom:8px; padding:4px 8px; border:2px solid #a8261f; color:#a8261f; background:rgba(239,230,207,.85);
   font:700 11px/1 var(--mono); letter-spacing:.12em; transform:rotate(-6deg)}
 .card .k{margin-top:12px; font:11px/1.2 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#8a7a5c}
-.card h3{margin:4px 0 2px; font:700 24px/1.05 var(--hand); color:#1d2a52}
+.card h3{margin:4px 0 2px; font:700 22px/1.05 var(--hand); color:#1d2a52}
 .card .nick{font:italic 14px/1.3 var(--serif); color:#6b5b3e}
 .card p{margin:8px 0 0; font-size:14.5px; line-height:1.45; color:#3c352b; flex:1}
-.card .go{margin-top:12px; font:20px/1 var(--script); color:#a8261f; text-decoration:none}
+.card .go{margin-top:12px; font:19px/1 var(--script); color:#a8261f; text-decoration:none}
 .card .go::after{content:""; position:absolute; inset:0}
 .card .go:focus-visible{outline:none}
 .card:has(.go:focus-visible){outline:3px solid var(--amber); outline-offset:3px}
@@ -278,7 +278,9 @@ footer{text-align:center; padding:40px 18px calc(30px + env(safe-area-inset-bott
 footer a{color:#d9c9a4}
 
 /* ================= ПЛАНШЕТ И ТЕЛЕФОН ================= */
-@media (max-width:1000px){ .cast{grid-template-columns:repeat(2,minmax(0,1fr))} .ads{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:1120px) and (min-width:641px){ .cast{display:flex; flex-wrap:wrap; justify-content:center; gap:18px} .cast > .card{flex:0 0 calc((100% - 36px) / 3); max-width:calc((100% - 36px) / 3)} }
+@media (max-width:1000px){ .ads{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:840px) and (min-width:641px){ .cast{gap:16px} .cast > .card{flex:0 0 calc((100% - 16px) / 2); max-width:calc((100% - 16px) / 2)} }
 @media (max-width:760px), (max-aspect-ratio:1/1){
   /* телефон: сцена на весь экран, небо с Петропавловкой сверху, двери и герои внизу на асфальте */
   .scene{--H:min(calc(100vw * 0.95), calc(100svh - 245px), 530px); height:100svh; min-height:560px}
@@ -407,7 +409,7 @@ footer a{color:#d9c9a4}
 }
 @media (max-width:640px){
   .cast{grid-template-columns:1fr!important; gap:12px!important}
-  .card{display:grid!important; grid-template-columns:104px minmax(0,1fr); gap:0 13px; padding:12px!important; transform:none!important; align-items:start}
+  .card{flex:none!important; max-width:none!important; width:auto; display:grid!important; grid-template-columns:104px minmax(0,1fr); gap:0 13px; padding:12px!important; transform:none!important; align-items:start}
   .card:not(.soon):hover,.card:focus-within{transform:none!important}
   .card .ph{grid-row:1 / span 6; aspect-ratio:3/4; border-radius:2px}
   .card .ph .stamp{right:4px; bottom:4px; font-size:9px; padding:3px 5px}
@@ -604,7 +606,8 @@ const T = {
       {who:'oleg', k:'Васильевский остров', h:'Олег Баринов', nick:'Олежа · Барин', p:'Хозяин казино «Белые ночи» и почти честной фирмы. Друг Вити из того же двора на Стачек: когда-то самый мелкий за гаражами.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'В гости к Олегу →', stamp:'бот в работе', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'vitya', k:'проспект Стачек', h:'Виктор Громов', nick:'Витя · Шатун · Семёныч', p:'Майор убойного отдела. Афган за плечами, нарды на кухне, Найда под столом. Не врёт никогда, поэтому чаще молчит.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'В гости к Вите →', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'lesha', k:'Кировский район', h:'Алексей Тихонов', nick:'Лёша · Лёшка', p:'Майор районного угрозыска, друг Вити с первого класса и брат по армии. Живёт у себя, но вечерами всегда у Громова на кухне.', img:'assets/portrait/lesha.webp', pos:'50% 20%', to:FLAT + '?door#/bots', go:'Найти на кухне у Вити →', credit:'персонаж <a href="https://t.me/milkiwaywlw" target="_blank" rel="noopener">Milkiway</a>'},
-      {who:'alina', k:'скоро', h:'Алина Баринова', nick:'младшая сестра Олега', p:'Её дверь пока закрыта. Бот в планах.', soon:true}
+      {who:'vetrov', k:'скоро', h:'Роман Ветров', nick:'хирург экстренной хирургии', p:'Его дверь пока закрыта. Бот в планах.', soon:true},
+      {who:'zaidel', k:'скоро', h:'Миша Зайдель', nick:'корреспондент «Делового Петербурга»', p:'Его дверь пока закрыта. Бот в планах.', soon:true}
     ],
     ads:[
       {k:'новичкам', h:'Как подключить', p:'Что скачать и куда нажать, чтобы начать играть. Пошагово, без паники.', to:'#/start', s:'подключить', first:true},
@@ -647,7 +650,8 @@ const T = {
       {who:'oleg', k:'Vasilievsky Island', h:'Oleg Barinov', nick:'Olezha · Barin', p:'Owner of the White Nights casino and an almost respectable firm. Vitya’s friend from the same Stachek courtyard: once the smallest kid behind the garages.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'Visit Oleg →', stamp:'in the works', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'vitya', k:'Stachek Avenue', h:'Viktor Gromov', nick:'Vitya · Shatun · Semyonych', p:'Homicide major. Afghanistan behind him, backgammon in the kitchen, Naida under the table. Never lies, so he mostly keeps quiet.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'Visit Vitya →', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'lesha', k:'Kirovsky district', h:'Alexei Tikhonov', nick:'Lyosha · Lyoshka', p:'District CID major, Vitya’s friend since first grade and his army brother. Has his own place, but spends every evening in Gromov’s kitchen.', img:'assets/portrait/lesha.webp', pos:'50% 20%', to:FLAT + '?door#/bots', go:'Find him in Vitya’s kitchen →', credit:'character by <a href="https://t.me/milkiwaywlw" target="_blank" rel="noopener">Milkiway</a>'},
-      {who:'alina', k:'soon', h:'Alina Barinova', nick:'Oleg’s younger sister', p:'Her door is still closed. The bot is planned.', soon:true}
+      {who:'vetrov', k:'soon', h:'Roman Vetrov', nick:'emergency hospital surgeon', p:'His door is still closed. The bot is planned.', soon:true},
+      {who:'zaidel', k:'soon', h:'Misha Zaidel', nick:'Delovoy Peterburg reporter', p:'His door is still closed. The bot is planned.', soon:true}
     ],
     ads:[
       {k:'new here?', h:'How to connect', p:'What to download and where to click to start playing. Step by step, no panic.', to:'#/start', s:'connect', first:true},
@@ -1073,7 +1077,7 @@ document.querySelectorAll('#bg .blink').forEach((b, i) => b.animate ? b.animate(
 })();
 
 /* ============ ЖИЛЬЦЫ ============ */
-const cast = $('#cast'), tilt = [-1.2, .9, -.6, 1.3];
+const cast = $('#cast'), tilt = [-1.2, .9, -.6, 1.1, -.9];
 T.cast.forEach((c, i) => {
   const el = document.createElement('article');
   el.className = 'card' + (c.soon ? ' soon' : '');
