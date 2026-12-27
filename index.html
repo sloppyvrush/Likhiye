@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent}
 body{margin:0; background:var(--night); color:var(--cream); font:17px/1.55 var(--serif); overflow-x:hidden}
 img{display:block; max-width:100%}
 a{color:inherit}
@@ -158,10 +158,6 @@ body.talking .top{opacity:.15}
   font:700 clamp(7px,.85vw,14px)/1.15 var(--serif); letter-spacing:.1em; color:#3a2608; text-shadow:0 1px 0 rgba(255,236,170,.6); overflow:hidden}
 .plateR::after{content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transition:none}
 .door:hover .plateR::after,.on .door.act .plateR::after{left:120%; transition:left .9s ease}
-.tagR{position:absolute; left:64%; top:52%; width:30%; padding:3% 2% 4%; background:#f2ead6; color:#6b1c14; text-align:center; border-radius:2px;
-  font:clamp(7px,.75vw,12px)/1.15 var(--mono); letter-spacing:.06em; box-shadow:0 2px 4px rgba(0,0,0,.5); transform:rotate(4deg); transform-origin:50% -20%}
-.tagR::before{content:""; position:absolute; left:50%; top:-26%; width:1px; height:26%; background:#c9b27a}
-.door:hover .tagR,.on .door.act .tagR{animation:swing 1.8s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-5deg)}}
 
 /* ---------- лампы ---------- */
@@ -248,38 +244,20 @@ body.talking .top{opacity:.15}
 .card:has(.go:focus-visible){outline:3px solid var(--amber); outline-offset:3px}
 .card .credit{position:relative; z-index:2; margin-top:6px; font:12px/1.3 var(--mono); color:#8a7a5c}
 .card .credit a{color:#5a4a2e}
-.card.soon{background:#d9d2bf; opacity:.85}
-.card.soon .ph{display:grid; place-items:center; background:radial-gradient(circle at 50% 40%, #3a3428, #1c1914)}
-.card.soon .ph span{font:400 64px/1 var(--display); color:#5e5546}
+.card.soon{background:#dfd7c3; opacity:.95}
+.card.soon .ph{display:grid; place-items:center; background:radial-gradient(circle at 50% 40%, #3a3428, #1c1914); overflow:hidden}
+.card.soon .ph > span.q{font:400 64px/1 var(--display); color:#5e5546}
+.card.soon .ph img{filter:sepia(.26) saturate(.55) brightness(.50) contrast(1.06); transform:none!important}
+.card.soon .ph::after{content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 75% 70% at 50% 38%, rgba(10,12,18,.08), rgba(8,10,15,.62) 100%)}
+.soon-tape{position:absolute; z-index:2; left:-10%; right:-10%; bottom:16%; padding:6px 14px; text-align:center; transform:rotate(-6deg);
+  background:linear-gradient(180deg,#efe2c7,#d4bf94); border-top:1.5px dashed #7a1c14; border-bottom:1.5px dashed #7a1c14; box-shadow:0 5px 14px rgba(0,0,0,.72)}
+.soon-tape span{display:block; font:700 10.5px/1.15 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#7a1c14}
 
-/* ================= ДОСКА ================= */
-.board{width:min(1240px, calc(100vw - 32px)); margin:56px auto 0; padding:30px clamp(16px,3vw,36px) 36px; border-radius:6px;
-  background-color:#5a6a56; background-image:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,244,210,.09), transparent 62%), repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
-  border:14px solid #3b2a1c; box-shadow:inset 0 0 40px rgba(0,0,0,.45), 0 20px 40px rgba(0,0,0,.5)}
-.board h2{margin:0; font:400 clamp(26px,3.4vw,38px)/1.1 var(--display); color:#f1e6c9; letter-spacing:.04em; text-align:center; text-shadow:0 2px 0 rgba(0,0,0,.5)}
-.board .bsub{margin:6px 0 26px; text-align:center; color:#dfe3cf; font:italic 16px var(--serif)}
-.ads{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 22px}
-.ad{position:relative; display:block; text-decoration:none; color:var(--ink); background:#f2ead6; padding:16px 14px 0; min-height:200px; box-shadow:0 6px 12px rgba(0,0,0,.35);
-  transform:rotate(var(--r,0deg)); transition:transform .25s ease, box-shadow .25s ease}
-.ad:hover,.ad:focus-visible{transform:rotate(0) translateY(-4px) scale(1.02); box-shadow:0 12px 22px rgba(0,0,0,.45)}
-.ad::before{content:""; position:absolute; top:-7px; left:50%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #f07a6a, #9c1d14); box-shadow:0 2px 3px rgba(0,0,0,.4)}
-.ad .k{font:11px/1.2 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:#8a7a5c}
-.ad h3{margin:4px 0 6px; font:700 22px/1.1 var(--hand); color:#1d2a52}
-.ad p{margin:0; font-size:14.5px; line-height:1.45; color:#3c352b}
-.ad .strips{display:flex; margin:14px -14px 0; height:72px; border-top:1px dashed #b6a77f}
-.ad .strips span{flex:1; border-right:1px dashed #b6a77f; writing-mode:vertical-rl; transform:rotate(180deg); font:10px/1 var(--mono); color:#5a5144; display:flex; align-items:center; justify-content:center; overflow:hidden; white-space:nowrap}
-.ad .strips span:last-child{border-right:0}
-.ad .strips span.torn{visibility:hidden}
-.ad.first{background:#fff6c8; outline:3px solid var(--amber); outline-offset:-3px}
-.ad.first .k{color:#a8261f; font-weight:700}
-.ad.gag{background:#e9e4d6; cursor:default}
-.ad.gag h3{color:#4a3a2a}
 footer{text-align:center; padding:40px 18px calc(30px + env(safe-area-inset-bottom)); color:#9c8c6c; font-size:14px}
 footer a{color:#d9c9a4}
 
 /* ================= ПЛАНШЕТ И ТЕЛЕФОН ================= */
 @media (max-width:1120px) and (min-width:641px){ .cast{display:flex; flex-wrap:wrap; justify-content:center; gap:18px} .cast > .card{flex:0 0 calc((100% - 36px) / 3); max-width:calc((100% - 36px) / 3)} }
-@media (max-width:1000px){ .ads{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:840px) and (min-width:641px){ .cast{gap:16px} .cast > .card{flex:0 0 calc((100% - 16px) / 2); max-width:calc((100% - 16px) / 2)} }
 @media (max-width:760px), (max-aspect-ratio:1/1){
   /* телефон: сцена на весь экран, небо с Петропавловкой сверху, двери и герои внизу на асфальте */
@@ -314,7 +292,7 @@ footer a{color:#d9c9a4}
   .dlg .go{position:absolute; right:10px; bottom:10px; padding:7px 14px; border-radius:20px; background:#a8261f; color:#fff3dc; font:15px/1 var(--hand); text-decoration:none}
   .scene.talking .hint{visibility:hidden}
   @keyframes dlgIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
-  .plateL{font-size:clamp(6px,1.08vh,9px); width:62%} .noteL{font-size:clamp(6.5px,1.15vh,9.5px); width:62%} .plateR{width:88%; padding:3.5% 2%; font-size:clamp(5.5px,0.92vh,8px); letter-spacing:.03em} .tagR{left:54%; width:42%; padding:4% 2% 5%; font-size:clamp(5.5px,0.88vh,7.5px); letter-spacing:.01em}
+  .plateL{font-size:clamp(6px,1.08vh,9px); width:62%} .noteL{font-size:clamp(6.5px,1.15vh,9.5px); width:62%} .plateR{width:88%; padding:3.5% 2%; font-size:clamp(5.5px,0.92vh,8px); letter-spacing:.03em}
 }
 @media (max-height:520px) and (min-aspect-ratio:1/1){
   .scene{--SH:100svh; --H:min(100svh, calc(100vw * 9 / 16))}
@@ -323,89 +301,127 @@ footer a{color:#d9c9a4}
   .hint{font-size:15px}
 }
 @media (max-width:760px){
-  .residents,.board{margin-top:40px}
+  .residents{margin-top:34px}
   .cast{gap:16px 12px}
   .card{padding:8px 8px 12px}
   .card h3{font-size:20px}
   .card p{font-size:13.5px}
-  .ads{gap:20px 12px}
-  .ad{min-height:0; padding:14px 10px 0}
-  .ad h3{font-size:19px}
-  .ad p{font-size:13.5px}
-  .ad .strips{margin:12px -10px 0; height:62px}
-  .ad .strips span{font-size:9px}
-  .board{border-width:10px}
 }
-@media (max-width:380px){ .ads{grid-template-columns:1fr} }
 
 /* ================= МОБИЛЬНАЯ ВИТРИНА (≤760px) ================= */
 .mhero{display:none}
 @media (max-width:760px){
   .top{position:relative; z-index:20; padding:10px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); gap:6px; align-items:center}
   .top .brand{display:none}
-  .top .nav{display:inline-flex; align-items:center; min-height:40px; font-size:14.5px; padding:0 10px; border:1px solid rgba(231,214,176,.22); border-radius:20px; background:rgba(7,11,20,.46); white-space:nowrap}
-  .top .lang{margin-left:auto; min-width:44px; min-height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0 10px; font-size:13px; border-radius:20px; background:rgba(7,11,20,.65)}
+  .top .nav{display:none}
+  .top .lang{margin-left:auto; min-width:44px; min-height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0 11px; font-size:13px; border-radius:20px; background:rgba(7,11,20,.68)}
   body.talking .top{opacity:1}
-  .scene{height:auto!important; min-height:100svh; padding:0 0 18px; display:flex; flex-direction:column; gap:0; overflow:visible!important}
+  .scene{height:auto!important; min-height:0!important; padding:0 0 14px; display:flex; flex-direction:column; gap:0; overflow:hidden!important}
   .scene::after{display:none!important}
   .scroller,.hint,.switch,.dlg,.fog,.film{display:none!important}
-  .scene > .bg-img{object-position:50% 42%; opacity:.58}
-  .vignette{background:linear-gradient(180deg, rgba(5,8,15,.48) 0%, rgba(5,8,15,.18) 32%, rgba(5,8,15,.72) 72%, var(--night) 100%)}
-  .lead{position:relative!important; top:auto!important; z-index:12; margin:6px 0 8px; padding:0 16px; opacity:1!important}
+  .scene > .bg-img{object-position:50% 42%; opacity:.52}
+  .rain{opacity:.38}
+  .vignette{background:linear-gradient(180deg, rgba(5,8,15,.48) 0%, rgba(5,8,15,.16) 30%, rgba(5,8,15,.74) 72%, var(--night) 100%)}
+  .lead{position:relative!important; top:auto!important; z-index:12; margin:2px 0 8px; padding:0 16px; opacity:1!important}
   .scene.talking .lead{opacity:1!important}
   .lead h1{font-size:clamp(34px, 10vw, 44px); line-height:.98; color:#f4e6c2; text-shadow:0 3px 12px rgba(0,0,0,.85)}
   .lead h1 span,.lead .sub{animation:none!important; opacity:1!important; transform:none!important}
   .lead .sub{font-size:14.5px; margin-top:4px; color:#e5d3a8}
-  .mhero{display:grid; gap:10px; position:relative; z-index:14; width:100%; padding-bottom:6px}
-  .mswitch{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0 14px; padding:4px; border-radius:28px; background:rgba(7,11,20,.82); border:1px solid rgba(231,214,176,.28)}
+  .mhero{display:grid; gap:10px; position:relative; z-index:14; width:100%; padding:0 14px 4px; touch-action:pan-y; overflow:hidden}
+  .mswitch{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; border-radius:28px; background:rgba(7,11,20,.84); border:1px solid rgba(231,214,176,.28)}
   .mswitch button{min-height:44px; padding:6px 10px; border:1px solid transparent; border-radius:24px; background:none; color:#dfd0ab; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; transition:background .2s, color .2s, border-color .2s}
   .mswitch button b{font:700 15.5px/1.08 var(--hand); letter-spacing:.01em}
   .mswitch button small{font:10px/1 var(--mono); letter-spacing:.05em; opacity:.82}
   .mswitch button[aria-pressed="true"]{background:linear-gradient(180deg,#f0e0ba,#dfc792); color:#182033; border-color:rgba(224,162,58,.65); box-shadow:0 3px 10px rgba(0,0,0,.35)}
   .mswitch button[aria-pressed="true"] small{color:#4d3818; opacity:1}
-  .mtrack{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding:2px 22px 8px; scrollbar-width:none; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch}
-  .mtrack::-webkit-scrollbar{display:none}
-  .mcard{flex:0 0 calc(100vw - 44px); max-width:396px; scroll-snap-align:center; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#121c2a 0%,#0c121b 100%); border:1.5px solid rgba(224,162,58,.44); box-shadow:0 16px 34px rgba(0,0,0,.62)}
+  .mtrack{width:100%; overflow:hidden; touch-action:pan-y}
+  .mcard{display:none; flex-direction:column; width:100%; max-width:420px; margin:0 auto; border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#121c2a 0%,#0c121b 100%); border:1.5px solid rgba(224,162,58,.44); box-shadow:0 14px 28px rgba(0,0,0,.6)}
+  .mcard.is-on{display:flex; animation:mcardIn .22s ease}
+  @keyframes mcardIn{from{opacity:.35; transform:translateY(4px)}to{opacity:1; transform:none}}
   .mcard.is-oleg{background:linear-gradient(180deg,#13221f 0%,#0b1311 100%); border-color:rgba(201,162,76,.62)}
-  .mstage{position:relative; height:clamp(250px, 41svh, 336px); overflow:hidden; cursor:pointer; display:flex; align-items:flex-end; justify-content:center;
-    background:radial-gradient(ellipse 75% 75% at 50% 48%, rgba(255,204,126,.22), rgba(10,16,24,.94) 76%)}
-  .mcard.is-oleg .mstage{background:radial-gradient(ellipse 72% 72% at 38% 45%, rgba(241,208,128,.24), transparent 64%), linear-gradient(180deg,#182f29 0%,#0e1916 74%,#080d0b 100%)}
-  .mcard.is-gromov .mstage{background:radial-gradient(ellipse 78% 72% at 50% 42%, rgba(255,190,110,.20), transparent 66%), linear-gradient(180deg,#1d2633 0%,#12161e 74%,#090b0f 100%)}
-  .mfloor{position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(180deg, rgba(255,200,120,.08), rgba(0,0,0,.65) 92%); border-top:1px solid rgba(255,220,160,.16)}
-  .mdoor{position:absolute; bottom:10px; border-radius:4px 4px 0 0; box-shadow:0 12px 24px rgba(0,0,0,.65), 0 0 26px rgba(255,190,100,.14)}
-  .mdoor-r{left:6%; width:42%; height:84%; background:linear-gradient(90deg,#2a170c,#4b2b16 48%,#2a170c); border:3px solid #2b2622; border-top:6px solid #b88f3a}
-  .mdoor-r::after{content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; background:#1a0f07; transform:translateX(-50%)}
-  .mdoor-r .mpl{position:absolute; left:50%; top:14%; transform:translateX(-50%); width:92%; padding:5px 4px; text-align:center; white-space:nowrap;
-    background:linear-gradient(160deg,#f5de9a,#b88f3a 55%,#9c7426); color:#321f04; border-radius:2px; box-shadow:0 2px 6px rgba(0,0,0,.6);
-    font:700 10.5px/1.1 var(--serif); letter-spacing:.05em}
-  .mdoor-r .mtg{position:absolute; left:50%; top:46%; transform:translateX(-50%) rotate(3deg); padding:4px 7px; background:#f4ecd6; color:#7a1c14; border-radius:2px; font:700 10px/1.1 var(--mono); white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.5)}
-  .mdoor-l{left:50%; transform:translateX(-50%); width:34%; height:82%; background:linear-gradient(135deg,#5a3022,#3a1d16 62%,#28130e); border:3px solid #2a2621; border-top:5px solid #48463e}
-  .mdoor-l .mpl{position:absolute; left:50%; top:20%; transform:translateX(-50%); width:90%; padding:4px 3px; text-align:center;
-    background:linear-gradient(160deg,#d8dbd8,#9aa09c 60%,#c6c9c6); color:#222629; border-radius:2px; box-shadow:0 2px 5px rgba(0,0,0,.55);
-    font:700 10px/1.1 var(--mono); letter-spacing:.04em}
-  .mdoor-l .mpl i{display:block; font:400 8.5px/1.1 var(--mono); color:#414548; font-style:normal}
-  .mdoor-l .mnt{position:absolute; left:50%; top:42%; transform:translateX(-50%) rotate(-3deg); width:88%; padding:4px 4px 5px; text-align:center; background:#efe6cc; color:#1f2f6b; font:700 10.5px/1.05 var(--script); box-shadow:0 2px 6px rgba(0,0,0,.5)}
-  .mfig{position:absolute; bottom:4px; width:auto; max-width:none; pointer-events:none; filter:drop-shadow(0 12px 18px rgba(0,0,0,.62))}
-  .mfig-oleg{height:94%; right:-1%}
-  .mfig-lesha{height:89%; left:-1%}
-  .mfig-vitya{height:92%; right:-2%; transform:scaleX(-1)}
-  .mstamp{position:absolute; left:10px; top:10px; padding:4px 8px; border:1.5px solid rgba(241,216,142,.72); border-radius:3px; background:rgba(8,16,14,.84); color:#f4e0a0; font:700 10px/1.1 var(--mono); letter-spacing:.08em; text-transform:uppercase}
+  /* постоянная высота в vw/px — не прыгает при скрытии адресной строки iPhone/Android */
+  .mstage{position:relative; height:clamp(296px, 84vw, 364px); overflow:hidden; touch-action:pan-y;
+    background:linear-gradient(180deg,#080d18 0%,#151d2a 66%,#090a0d 100%)}
+  .mstage-bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.74; pointer-events:none}
+  .mcard.is-oleg .mstage-bg{object-position:86% 64%}
+  .mcard.is-gromov .mstage-bg{object-position:14% 64%}
+  .mstage::after{content:""; position:absolute; left:0; right:0; bottom:0; height:24%; pointer-events:none;
+    background:linear-gradient(180deg, rgba(8,10,14,0) 0%, rgba(8,10,14,.55) 75%, rgba(6,7,10,.88) 100%); z-index:1}
+  .mstage-vign{position:absolute; inset:0; pointer-events:none; z-index:2;
+    background:radial-gradient(ellipse 90% 80% at 50% 45%, transparent 48%, rgba(4,6,10,.52) 100%)}
+  /* точные порталы дверей с ПК-сцены */
+  .mdoor-box{position:absolute; bottom:2px; z-index:3; pointer-events:none}
+  .mdoor-box-r{left:1%; width:56%; aspect-ratio:380/726; max-height:95%}
+  .mdoor-box-l{left:50%; transform:translateX(-50%); width:53%; aspect-ratio:380/815; max-height:97%}
+  .mdoor-svg{display:block; width:100%; height:100%}
+  .mdoor-hit{position:absolute; z-index:6; display:block; text-decoration:none; color:inherit; cursor:pointer; pointer-events:auto; border-radius:2px; -webkit-tap-highlight-color:transparent}
+  .mdoor-hit-r{left:19.74%; top:9.78%; width:60.53%; height:82.23%}
+  .mdoor-hit-l{left:19.74%; top:19.63%; width:60.53%; height:73.25%}
+  .mdoor-hit .under{position:absolute; left:4%; right:4%; bottom:-.5%; height:1.8%; border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(255,205,130,.95), rgba(255,170,80,.42) 45%, transparent 75%); opacity:.52; transition:opacity .35s ease}
+  .mdoor-hit .spill{position:absolute; left:-28%; right:-28%; top:99%; height:22%;
+    background:radial-gradient(ellipse 46% 42% at 50% 0%, rgba(255,190,110,.34), transparent 76%); opacity:.34; transition:opacity .35s ease; pointer-events:none}
+  .mdoor-hit .halo{position:absolute; inset:-10% -26% -4%; pointer-events:none; opacity:0; transition:opacity .35s ease;
+    background:radial-gradient(ellipse 52% 55% at 50% 50%, rgba(255,190,110,.22), transparent 72%)}
+  .mdoor-hit .crack{position:absolute; top:1%; bottom:0; width:1.8%; right:3%; background:linear-gradient(rgba(255,214,150,0), rgba(255,214,150,.92) 16%, rgba(255,214,150,.92) 84%, rgba(255,214,150,0));
+    opacity:0; transform:scaleX(.25); transform-origin:right; transition:opacity .35s ease, transform .35s ease; pointer-events:none}
+  .mdoor-hit-r .crack{right:auto; left:49.1%; transform-origin:center}
+  .mcard.is-talking .mdoor-hit .under,.mdoor-hit.act .under{opacity:1}
+  .mcard.is-talking .mdoor-hit .spill,.mdoor-hit.act .spill{opacity:.9}
+  .mcard.is-talking .mdoor-hit .halo,.mdoor-hit.act .halo{opacity:1}
+  .mcard.is-talking .mdoor-hit .crack,.mdoor-hit.act .crack{opacity:.85; transform:scaleX(1)}
+  .mplate-r{position:absolute; left:50%; top:20%; transform:translateX(-50%); width:84%; padding:4% 2%; white-space:nowrap; text-align:center;
+    background:linear-gradient(160deg,#f3dc95,#b88f3a 50%,#e2c06b 70%,#9c7426); border-radius:2px; overflow:hidden;
+    box-shadow:0 2px 5px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,240,190,.55), inset 0 0 0 2px rgba(120,85,25,.32);
+    font:700 clamp(7.5px, 2.35vw, 10.5px)/1.12 var(--serif); letter-spacing:.07em; color:#3a2608; text-shadow:0 1px 0 rgba(255,236,170,.6)}
+  .mplate-r::after{content:""; position:absolute; top:0; bottom:0; width:40%; left:-60%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent)}
+  .mcard.is-talking .mplate-r::after,.mdoor-hit.act .mplate-r::after{left:120%; transition:left .85s ease}
+  .mplate-l{position:absolute; left:50%; top:24%; transform:translateX(-50%); width:54%; padding:4% 3%; text-align:center;
+    background:linear-gradient(160deg,#cfd2cf,#9a9e9c 55%,#c6c9c6); border-radius:2px; box-shadow:0 2px 4px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.35);
+    font:700 clamp(7.5px, 2.3vw, 10.5px)/1.08 var(--mono); letter-spacing:.08em; color:#2a2c2e}
+  .mplate-l i{display:block; font:400 .78em/1.05 var(--mono); letter-spacing:.05em; color:#4a4d50; font-style:normal; margin-bottom:2px}
+  .mnote-l{position:absolute; left:52%; top:40%; width:76%; transform:translateX(-50%) rotate(-3deg); padding:5% 5% 6%;
+    background:#efe6cc; color:#1f2f6b; font:700 clamp(8px, 2.4vw, 11px)/1.12 var(--script); text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.55); transform-origin:50% 0}
+  .mnote-l::before{content:""; position:absolute; left:30%; right:30%; top:-8%; height:18%; background:rgba(230,220,190,.75); transform:rotate(2deg)}
+  .mcard.is-talking .mnote-l,.mdoor-hit.act .mnote-l{animation:flap 1.6s ease-in-out infinite}
+  /* живые персонажи с дыханием, покачиванием и сменой позы по тапу */
+  .mhero-fig{position:absolute; bottom:2px; z-index:5; display:block; background:none; border:0; padding:0; margin:0; cursor:pointer;
+    transition:filter .45s ease, transform .45s cubic-bezier(.3,1.4,.5,1); -webkit-tap-highlight-color:transparent; touch-action:pan-y}
+  .mhero-fig:focus-visible{outline:2px solid var(--amber); outline-offset:2px; border-radius:8px}
+  .mhero-fig .sway{display:block; height:100%; transform-origin:50% 100%; animation:sway var(--sd,11s) ease-in-out var(--dl,0s) infinite alternate}
+  .mhero-fig .breath{display:block; height:100%; transform-origin:50% 100%; animation:breathe var(--d,4.8s) ease-in-out var(--dl,0s) infinite}
+  .mhero-fig .pose{position:relative; display:block; height:100%}
+  .mhero-fig.flip .pose{transform:scaleX(-1)}
+  .mhero-fig img{display:block; height:100%; width:auto; max-width:none; pointer-events:none; transition:opacity .3s ease, transform .4s cubic-bezier(.3,1.4,.5,1)}
+  .mhero-fig img.hov{position:absolute; left:50%; bottom:0; transform:translateX(-50%) translateY(1.5%); opacity:0}
+  .mhero-fig .gshadow{position:absolute; left:50%; bottom:-2%; width:72%; height:5.5%; transform:translateX(-50%); border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.82) 0 30%, rgba(0,0,0,.42) 55%, transparent 72%); pointer-events:none}
+  .mhero-fig.act{filter:brightness(1.1) saturate(1.05)}
+  .mhero-fig.act img.idle{opacity:0}
+  .mhero-fig.act img.hov{opacity:1; transform:translateX(-50%)}
+  .mhero-fig[data-who="oleg"]{right:2%; height:91%; --d:5.1s; --sd:13s; --dl:-2.2s}
+  .mhero-fig[data-who="lesha"]{left:-2%; height:86%; --d:4.9s; --sd:12s; --dl:-1.3s}
+  .mhero-fig[data-who="vitya"]{right:-3%; height:88%; --d:5.4s; --sd:14s; --dl:-3s}
+  .mcard.is-oleg .mhero-fig[data-who="oleg"] img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.62))}
+  .mcard.is-gromov .mhero-fig img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.62))}
   .mbody{padding:12px 14px 14px; display:grid; gap:9px}
   .mkick{font:700 10.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#c8b482}
   .mhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
   .mhead h2{margin:0; font:700 24px/1.05 var(--hand); color:#f6ecd1}
   .mhead span{font:italic 14px/1.2 var(--serif); color:#cdb98d}
-  .msay{position:relative; min-height:76px; padding:9px 12px 10px; background:#f4ecd6; color:#1e263b; border-radius:10px; border:1.5px solid #c9a75a; display:flex; flex-direction:column; gap:3px}
-  .msay-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .msay b{font:700 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#9c221b}
-  .mnext{min-height:28px; padding:2px 8px; border:1px solid rgba(156,34,27,.32); border-radius:14px; background:rgba(255,255,255,.65); color:#7d1c16; font:700 11px/1 var(--mono); cursor:pointer}
-  .msay p{margin:0; font:600 16.5px/1.24 var(--hand); color:#1f2a46}
+  .msay{position:relative; min-height:86px; padding:10px 12px 11px; background:#f4ecd6; color:#1e263b; border-radius:10px; border:1.5px solid #c9a75a; display:flex; flex-direction:column; gap:4px}
+  .msay > b{font:700 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#9c221b}
+  .msay-lines{display:grid; gap:4px}
+  .msay .mline{margin:0; font:600 16px/1.24 var(--hand); color:#1f2a46}
+  .msay .mline.hint-line{color:#5a5144; font-style:italic; font-weight:400}
+  .msay .mline i{font-style:normal; color:#8f221b; font-weight:700}
+  .msay .t.typing::after,.msay .mline.typing::after{content:"▍"; color:#a8261f; animation:caret .7s steps(1) infinite}
   .mcta{width:100%; min-height:46px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; text-decoration:none;
     background:linear-gradient(180deg,#b52d24,#821b15); border:1px solid #f1d88e; color:#fff5df; font:700 19px/1 var(--hand); letter-spacing:.02em; box-shadow:0 8px 18px rgba(0,0,0,.45)}
   .mcard.is-oleg .mcta{background:linear-gradient(180deg,#20483c,#112922); border-color:#e4c472; color:#f9ecc4}
   .mdots{display:flex; justify-content:center; align-items:center; gap:8px; margin-top:2px}
-  .mdots i{width:8px; height:8px; border-radius:50%; background:rgba(231,214,176,.28); transition:width .2s, background .2s}
-  .mdots i.on{width:22px; border-radius:4px; background:var(--amber)}
+  .mdots button{width:8px; height:8px; padding:0; border:0; border-radius:50%; background:rgba(231,214,176,.28); cursor:pointer; transition:width .2s, background .2s}
+  .mdots button.on{width:22px; border-radius:4px; background:var(--amber)}
 }
 @media (max-width:640px){
   .cast{grid-template-columns:1fr!important; gap:12px!important}
@@ -419,10 +435,10 @@ footer a{color:#d9c9a4}
   .card p{font-size:13.5px; line-height:1.4; margin:5px 0 0}
   .card .go{margin-top:8px; min-height:38px; display:inline-flex; align-items:center; font-size:19px}
   .card .credit{margin-top:2px}
-  .card.soon{grid-template-columns:72px minmax(0,1fr)}
-  .card.soon .ph span{font-size:38px}
-  .ad{transform:none!important}
-  .ad:hover,.ad:focus-visible{transform:none!important}
+  .card.soon{grid-template-columns:104px minmax(0,1fr)}
+  .card.soon .ph > span.q{font-size:38px}
+  .soon-tape{left:-8%; right:-8%; bottom:10%; padding:4px 10px}
+  .soon-tape span{font-size:8px; letter-spacing:.04em; line-height:1.15; white-space:normal}
 }
 @media (hover:none), (pointer:coarse){
   .fog{display:none!important}
@@ -473,8 +489,6 @@ footer a{color:#d9c9a4}
 
 <header class="top">
   <a class="brand" href="index.html" data-home>Лихие</a>
-  <a class="nav" href="#residents" data-t="navRes">Жильцы</a>
-  <a class="nav" href="#board" data-t="navBoard">Доска объявлений</a>
   <a class="lang" href="en.html" hreflang="en" title="English version" data-langsw>EN</a>
 </header>
 
@@ -495,41 +509,159 @@ footer a{color:#d9c9a4}
       <p class="sub" data-t="sub">Петербург, 1996-й</p>
     </div>
         <div class="mhero" id="mhero">
-      <div class="mswitch" role="group" aria-label="Выбрать дверь">
-        <button type="button" data-idx="0" aria-pressed="true"><b>Олег Баринов</b><small>Васильевский о.</small></button>
-        <button type="button" data-idx="1" aria-pressed="false"><b>Витя и Лёша</b><small>пр. Стачек, 14</small></button>
+      <div class="mswitch" role="group" aria-label="Выбрать дверь" data-t-aria="switchAria">
+        <button type="button" data-idx="0" aria-pressed="true"><b data-t="mTabR">Олег Баринов</b><small data-t="mTabRSub">Васильевский о.</small></button>
+        <button type="button" data-idx="1" aria-pressed="false"><b data-t="mTabL">Витя и Лёша</b><small data-t="mTabLSub">пр. Стачек, 14</small></button>
       </div>
       <div class="mtrack" id="mtrack">
-        <article class="mcard is-oleg" data-side="R">
-          <div class="mstage" data-side="R" role="button" tabindex="0" aria-label="Ещё реплика Олега">
-            <div class="mfloor" aria-hidden="true"></div>
-            <div class="mdoor mdoor-r" aria-hidden="true"><span class="mpl">О.&nbsp;Л.&nbsp;БАРИНОВ</span><span class="mtg">бот в работе</span></div>
-            <img class="mfig mfig-oleg" src="assets/main/oleg-hover.webp" alt="Олег Баринов" loading="eager">
-            <span class="mstamp">бот в работе</span>
+        <article class="mcard is-oleg is-on" data-side="R">
+          <div class="mstage" data-side="R">
+            <img class="mstage-bg" src="assets/main/bg.webp" alt="" loading="eager">
+            <div class="mstage-vign" aria-hidden="true"></div>
+            <div class="mdoor-box mdoor-box-r">
+              <svg class="mdoor-svg" viewBox="930 144 380 726" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mgStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3631"/><stop offset=".5" stop-color="#4d463e"/><stop offset="1" stop-color="#332f2a"/></linearGradient>
+                  <linearGradient id="mgWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a170c"/><stop offset=".5" stop-color="#4b2b16"/><stop offset="1" stop-color="#2a170c"/></linearGradient>
+                  <linearGradient id="mgPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a351b"/><stop offset="1" stop-color="#3a210f"/></linearGradient>
+                  <linearGradient id="mgBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d891"/><stop offset=".5" stop-color="#b88f3a"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient>
+                  <radialGradient id="mgWarmR" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#ffcf87" stop-opacity=".18"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect x="930" y="144" width="380" height="668" fill="url(#mgStone)"/>
+                <path d="M930 260H1310M930 400H1310M930 540H1310M930 680H1310" stroke="#1c1a17" stroke-width="2" opacity=".7"/>
+                <g stroke="#4c463c" stroke-width="1.2" fill="none" opacity=".5"><path d="M948 290 q30 30 15 80 t24 90"/><path d="M1292 210 q-24 50 -8 90 t-16 120"/><path d="M950 600 q40 -20 58 30"/><path d="M1285 640 q-30 30 -16 80"/></g>
+                <rect x="930" y="144" width="380" height="668" fill="url(#mgWarmR)"/>
+                <rect x="978" y="400" width="8" height="30" fill="url(#mgBrass)"/>
+                <path d="M968 404L996 404L991 432L973 432Z" fill="#f5d9a0" opacity=".92"/>
+                <rect x="1254" y="400" width="8" height="30" fill="url(#mgBrass)"/>
+                <path d="M1244 404L1272 404L1267 432L1249 432Z" fill="#f5d9a0" opacity=".92"/>
+                <rect x="976" y="176" width="288" height="26" fill="#2b2723"/>
+                <rect x="976" y="198" width="288" height="3" fill="url(#mgBrass)"/>
+                <rect x="982" y="201" width="276" height="613" fill="#1f1b17"/>
+                <rect x="990" y="205" width="260" height="609" fill="#140c06"/>
+                <rect x="1005" y="215" width="230" height="597" fill="url(#mgWood)"/>
+                <path d="M1120 215V812" stroke="#1a0f07" stroke-width="3"/>
+                <rect x="1018" y="232" width="90" height="250" rx="2" fill="url(#mgPanel)" stroke="#2a1709" stroke-width="3"/>
+                <rect x="1133" y="232" width="90" height="250" rx="2" fill="url(#mgPanel)" stroke="#2a1709" stroke-width="3"/>
+                <rect x="1018" y="506" width="90" height="278" rx="2" fill="url(#mgPanel)" stroke="#2a1709" stroke-width="3"/>
+                <rect x="1133" y="506" width="90" height="278" rx="2" fill="url(#mgPanel)" stroke="#2a1709" stroke-width="3"/>
+                <rect x="1104" y="470" width="8" height="70" rx="4" fill="url(#mgBrass)"/>
+                <rect x="1128" y="470" width="8" height="70" rx="4" fill="url(#mgBrass)"/>
+                <rect x="1005" y="215" width="230" height="597" fill="none" stroke="#0c0703" stroke-width="5"/>
+                <rect x="1268" y="470" width="28" height="44" rx="3" fill="#1d1d1f" stroke="#555" stroke-width="1.5"/>
+                <circle cx="1282" cy="484" r="5" fill="#2c3a4a"/>
+                <circle cx="1290" cy="476" r="2" fill="#d33"/>
+                <rect x="1225" y="150" width="40" height="20" rx="3" fill="#222"/>
+                <rect x="1260" y="155" width="12" height="10" fill="#111"/>
+                <path d="M982 812L1258 812L1276 828L964 828Z" fill="#6a6359"/>
+                <rect x="964" y="828" width="312" height="12" fill="#3a352f"/>
+                <path d="M964 840L1276 840L1286 856L954 856Z" fill="#5c564d"/>
+                <rect x="954" y="856" width="332" height="12" fill="#2f2b26"/>
+                <path d="M1050 812L1190 812L1196 828L1044 828Z" fill="#5a1a1a"/>
+                <rect x="1044" y="828" width="152" height="12" fill="#3c0f10"/>
+                <path d="M1044 840L1196 840L1202 856L1038 856Z" fill="#5a1a1a"/>
+                <rect x="1038" y="856" width="164" height="12" fill="#3c0f10"/>
+                <path d="M1044 828H1196M1038 856H1202" stroke="#c9a75a" stroke-width="2" opacity=".65"/>
+              </svg>
+              <a class="mdoor-hit mdoor-hit-r" data-side="R" href="oleg.html?door" data-t-aria="doorR"><span class="halo"></span><span class="crack"></span><span class="spill"></span><span class="under"></span><span class="mplate-r" data-t="plateR">О.&nbsp;Л.&nbsp;БАРИНОВ</span></a>
+            </div>
+            <button type="button" class="mhero-fig has-hov" data-who="oleg" data-side="R" data-t-aria="mSpeakR">
+              <span class="sway"><span class="breath"><span class="pose">
+                <span class="gshadow"></span>
+                <img class="idle" src="assets/main/oleg.webp" alt="Олег Баринов" loading="eager">
+                <img class="hov" src="assets/main/oleg-hover.webp" alt="" loading="eager">
+              </span></span></span>
+            </button>
           </div>
           <div class="mbody">
-            <div class="mkick">Васильевский остров · казино «Белые ночи»</div>
-            <div class="mhead"><h2>Олег Баринов</h2><span>Олежа · Барин</span></div>
-            <div class="msay"><div class="msay-top"><b>ОЛЕГ</b><button type="button" class="mnext" data-side="R">↻ ещё реплика</button></div><p></p></div>
-            <a class="mcta" href="oleg.html?door">В гости к Олегу →</a>
+            <div class="mkick" data-t="mKickR">Васильевский остров · казино «Белые ночи»</div>
+            <div class="mhead"><h2 data-t="mHeadR">Олег Баринов</h2><span data-t="mNickR">Олежа · Барин</span></div>
+            <div class="msay" aria-live="polite"><b data-t="mSayHeadR">ОЛЕГ</b><div class="msay-lines"><p class="mline hint-line" data-t="mHintR">Нажмите на Олега — заговорит. Нажмите на дверь — войдёте.</p></div></div>
+            <a class="mcta" data-side="R" href="oleg.html?door" data-t="mCtaR">В гости к Олегу →</a>
           </div>
         </article>
         <article class="mcard is-gromov" data-side="L">
-          <div class="mstage" data-side="L" role="button" tabindex="0" aria-label="Ещё реплика Вити и Лёши">
-            <div class="mfloor" aria-hidden="true"></div>
-            <div class="mdoor mdoor-l" aria-hidden="true"><span class="mpl"><i>кв. 14</i>ГРОМОВ</span><span class="mnt">Лёша тоже тут!</span></div>
-            <img class="mfig mfig-lesha" src="assets/main/lesha-hover.webp" alt="Алексей Тихонов" loading="eager">
-            <img class="mfig mfig-vitya" src="assets/main/vitya-hover.webp" alt="Виктор Громов" loading="eager">
+          <div class="mstage" data-side="L">
+            <img class="mstage-bg" src="assets/main/bg.webp" alt="" loading="eager">
+            <div class="mstage-vign" aria-hidden="true"></div>
+            <div class="mdoor-box mdoor-box-l">
+              <svg class="mdoor-svg" viewBox="470 55 380 815" aria-hidden="true">
+                <defs>
+                  <linearGradient id="mgPlaster" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3833"/><stop offset=".5" stop-color="#58544a"/><stop offset="1" stop-color="#4a463e"/></linearGradient>
+                  <linearGradient id="mgPaint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34483f"/><stop offset="1" stop-color="#1e2b25"/></linearGradient>
+                  <linearGradient id="mgDerm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3022"/><stop offset=".55" stop-color="#40211a"/><stop offset="1" stop-color="#2a1510"/></linearGradient>
+                  <radialGradient id="mgWarmL" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#ffcf87" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient>
+                  <clipPath id="mgClipDoorL"><rect x="545" y="215" width="230" height="597"/></clipPath>
+                </defs>
+                <rect x="470" y="55" width="380" height="757" fill="url(#mgPlaster)"/>
+                <rect x="470" y="575" width="380" height="237" fill="url(#mgPaint)"/>
+                <rect x="470" y="571" width="380" height="4" fill="#5b2a22" opacity=".82"/>
+                <rect x="610" y="60" width="100" height="70" fill="#1a1813"/>
+                <rect x="614" y="64" width="92" height="62" fill="#e2b768" opacity=".38"/>
+                <path d="M660 64V126M614 95H706" stroke="#1a1813" stroke-width="4"/>
+                <rect x="470" y="55" width="380" height="757" fill="url(#mgWarmL)"/>
+                <text x="480" y="548" font-family="Caveat,cursive" font-size="18" fill="#a89f84" opacity=".42" transform="rotate(-6 480 548)">Зенит — чемпион</text>
+                <path d="M512 186L808 186L800 200L520 200Z" fill="#3c3a35"/>
+                <rect x="520" y="200" width="280" height="6" fill="#000" opacity=".45"/>
+                <path d="M660 150V160" stroke="#151515" stroke-width="3"/>
+                <circle cx="660" cy="168" r="8" fill="#ffe2a8"/>
+                <path d="M652 168a8 8 0 0 1 16 0L665 159L655 159Z" fill="#2a2a2a"/>
+                <rect x="522" y="206" width="276" height="608" fill="#2b2924"/>
+                <rect x="530" y="206" width="260" height="608" fill="#1d1a16"/>
+                <rect x="545" y="215" width="230" height="597" fill="url(#mgDerm)"/>
+                <g stroke="#2a1510" stroke-width="1.3" opacity=".62" fill="none" clip-path="url(#mgClipDoorL)">
+                  <path d="M255 215l230 254M313 215l230 254M371 215l230 254M429 215l230 254M487 215l230 254M545 215l230 254M603 215l230 254M661 215l230 254M719 215l230 254"/>
+                  <path d="M545 469l230 -254M545 533l230 -254M545 597l230 -254M545 661l230 -254M545 725l230 -254M545 789l230 -254M545 853l230 -254M545 917l230 -254M545 981l230 -254"/>
+                </g>
+                <g fill="#c9a46a" opacity=".78">
+                  <circle cx="572" cy="250" r="2.4"/><circle cx="630" cy="250" r="2.4"/><circle cx="688" cy="250" r="2.4"/><circle cx="746" cy="250" r="2.4"/>
+                  <circle cx="601" cy="314" r="2.4"/><circle cx="659" cy="314" r="2.4"/><circle cx="717" cy="314" r="2.4"/>
+                  <circle cx="572" cy="378" r="2.4"/><circle cx="630" cy="378" r="2.4"/><circle cx="688" cy="378" r="2.4"/><circle cx="746" cy="378" r="2.4"/>
+                  <circle cx="601" cy="442" r="2.4"/><circle cx="659" cy="442" r="2.4"/><circle cx="717" cy="442" r="2.4"/>
+                  <circle cx="572" cy="506" r="2.4"/><circle cx="630" cy="506" r="2.4"/><circle cx="688" cy="506" r="2.4"/><circle cx="746" cy="506" r="2.4"/>
+                  <circle cx="601" cy="570" r="2.4"/><circle cx="659" cy="570" r="2.4"/><circle cx="717" cy="570" r="2.4"/>
+                  <circle cx="572" cy="634" r="2.4"/><circle cx="630" cy="634" r="2.4"/><circle cx="688" cy="634" r="2.4"/><circle cx="746" cy="634" r="2.4"/>
+                  <circle cx="601" cy="698" r="2.4"/><circle cx="659" cy="698" r="2.4"/><circle cx="717" cy="698" r="2.4"/>
+                  <circle cx="572" cy="762" r="2.4"/><circle cx="630" cy="762" r="2.4"/><circle cx="688" cy="762" r="2.4"/><circle cx="746" cy="762" r="2.4"/>
+                </g>
+                <rect x="545" y="215" width="230" height="597" fill="none" stroke="#120a07" stroke-width="6"/>
+                <circle cx="660" cy="300" r="5" fill="#9aa0a6"/>
+                <rect x="742" y="530" width="12" height="30" rx="3" fill="#8f9498"/>
+                <rect x="744" y="574" width="8" height="16" rx="2" fill="#5c6064"/>
+                <rect x="806" y="420" width="22" height="28" rx="3" fill="#b8b2a0"/>
+                <circle cx="817" cy="434" r="5" fill="#1d1a16"/>
+                <path d="M512 812L808 812L826 828L494 828Z" fill="#4a4740"/>
+                <rect x="494" y="828" width="332" height="12" fill="#2a2824"/>
+                <path d="M494 840L826 840L836 856L484 856Z" fill="#3e3c36"/>
+                <rect x="484" y="856" width="352" height="12" fill="#22211d"/>
+                <rect x="540" y="812" width="240" height="3" fill="#000" opacity=".5"/>
+              </svg>
+              <a class="mdoor-hit mdoor-hit-l" data-side="L" href="gromov.html?door" data-t-aria="doorL"><span class="halo"></span><span class="crack"></span><span class="spill"></span><span class="under"></span><span class="mplate-l" data-t="plateL"><i>кв. 14</i>ГРОМОВ</span><span class="mnote-l" data-t="noteL">Лёша тоже тут. Стучите громче, Найда откроет!</span></a>
+            </div>
+            <button type="button" class="mhero-fig has-hov" data-who="lesha" data-side="L" data-t-aria="mSpeakL">
+              <span class="sway"><span class="breath"><span class="pose">
+                <span class="gshadow"></span>
+                <img class="idle" src="assets/main/lesha.webp" alt="Алексей Тихонов" loading="eager">
+                <img class="hov" src="assets/main/lesha-hover.webp" alt="" loading="eager">
+              </span></span></span>
+            </button>
+            <button type="button" class="mhero-fig has-hov flip" data-who="vitya" data-side="L" data-t-aria="mSpeakL">
+              <span class="sway"><span class="breath"><span class="pose">
+                <span class="gshadow"></span>
+                <img class="idle" src="assets/main/vitya.webp" alt="Виктор Громов" loading="eager">
+                <img class="hov" src="assets/main/vitya-hover.webp" alt="" loading="eager">
+              </span></span></span>
+            </button>
           </div>
           <div class="mbody">
-            <div class="mkick">пр. Стачек, кв. 14 · убойный и угрозыск</div>
-            <div class="mhead"><h2>Витя и Лёша</h2><span>Громов · Тихонов</span></div>
-            <div class="msay"><div class="msay-top"><b>ВИТЯ</b><button type="button" class="mnext" data-side="L">↻ ещё диалог</button></div><p></p></div>
-            <a class="mcta" href="gromov.html?door">В гости к Вите и Лёше →</a>
+            <div class="mkick" data-t="mKickL">пр. Стачек, кв. 14 · убойный и угрозыск</div>
+            <div class="mhead"><h2 data-t="mHeadL">Витя и Лёша</h2><span data-t="mNickL">Громов · Тихонов</span></div>
+            <div class="msay" aria-live="polite"><b data-t="mSayHeadL">ВИТЯ · ЛЁША</b><div class="msay-lines"><p class="mline hint-line" data-t="mHintL">Нажмите на Витю или Лёшу — заговорят. Нажмите на дверь — войдёте.</p></div></div>
+            <a class="mcta" data-side="L" href="gromov.html?door" data-t="mCtaL">В гости к Вите и Лёше →</a>
           </div>
         </article>
       </div>
-      <div class="mdots" aria-hidden="true"><i class="on"></i><i></i></div>
+      <div class="mdots" role="tablist" aria-label="Двери" data-t-aria="switchAria"><button type="button" class="on" data-idx="0" aria-label="Олег Баринов"></button><button type="button" data-idx="1" aria-label="Витя и Лёша"></button></div>
     </div>
     <p class="hint" aria-hidden="true"><span data-t="hint">Наведите на дверь: вас уже ждут</span></p>
     <div class="switch" role="group" aria-label="Двери" data-t-aria="switchAria">
@@ -547,11 +679,6 @@ footer a{color:#d9c9a4}
     <div class="cast" id="cast"></div>
   </section>
 
-  <section class="board" id="board" aria-labelledby="hBoard">
-    <h2 id="hBoard" data-t="boardH">Доска объявлений</h2>
-    <p class="bsub" data-t="boardSub">Все разделы сайта. Можно сразу сюда, без стука в дверь.</p>
-    <div class="ads" id="ads"></div>
-  </section>
 </main>
 
 <footer><span data-t="foot">Лихие · ролевые боты · Петербург, 1996-й</span> · <a href="en.html" hreflang="en" data-langsw>English</a></footer>
@@ -589,7 +716,10 @@ const T = {
     names:{lesha:'Лёша', vitya:'Витя', oleg:'Олег'},
     doorL:'Дверь Громова: войти в квартиру Вити и Лёши', doorR:'Дверь Баринова: войти в квартиру Олега',
     plateL:'<i>кв. 14</i>ГРОМОВ', noteL:'Лёша тоже тут. Стучите громче, Найда откроет!',
-    plateR:'О.&nbsp;Л.&nbsp;БАРИНОВ', tagR:'бот в работе', go:'Зайти →',
+    plateR:'О.&nbsp;Л.&nbsp;БАРИНОВ', go:'Зайти →',
+    mTabR:'Олег Баринов', mTabRSub:'Васильевский о.', mTabL:'Витя и Лёша', mTabLSub:'пр. Стачек, 14',
+    mKickR:'Васильевский остров · казино «Белые ночи»', mHeadR:'Олег Баринов', mNickR:'Олежа · Барин', mSayHeadR:'ОЛЕГ', mCtaR:'В гости к Олегу →', mHintR:'Нажмите на Олега — заговорит. Нажмите на дверь — войдёте.', mSpeakR:'Поговорить с Олегом',
+    mKickL:'пр. Стачек, кв. 14 · убойный и угрозыск', mHeadL:'Витя и Лёша', mNickL:'Громов · Тихонов', mSayHeadL:'ВИТЯ · ЛЁША', mCtaL:'В гости к Вите и Лёше →', mHintL:'Нажмите на Витю или Лёшу — заговорят. Нажмите на дверь — войдёте.', mSpeakL:'Поговорить с Витей и Лёшей',
     L:[
       [['lesha','Витя, это к тебе!'],['vitya','Открыто. Заходите.']],
       [['vitya','Гражданочка, вы ко мне?'],['lesha','Не пугайтесь, он всегда так.']],
@@ -599,41 +729,29 @@ const T = {
     R:[
       [['oleg','Прошу, мадемуазель. Дверь, как видите, открыта.']],
       [['oleg','Сударыня, вы как раз к ужину. Тётя Зина, у нас гости!']],
-      [['oleg','Бот ещё в работе, но квартиру показать могу. Только Дейзи не будите.']],
+      [['oleg','Пальто оставьте в прихожей. Только Дейзи не будите — она сегодня за хозяйку.']],
       [['oleg','Вытирайте ноги. Это вам не на Стачек.']]
     ],
     cast:[
-      {who:'oleg', k:'Васильевский остров', h:'Олег Баринов', nick:'Олежа · Барин', p:'Хозяин казино «Белые ночи» и почти честной фирмы. Друг Вити из того же двора на Стачек: когда-то самый мелкий за гаражами.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'В гости к Олегу →', stamp:'бот в работе', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
+      {who:'oleg', k:'Васильевский остров', h:'Олег Баринов', nick:'Олежа · Барин', p:'Хозяин казино «Белые ночи» и почти честной фирмы. Друг Вити из того же двора на Стачек: когда-то самый мелкий за гаражами.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'В гости к Олегу →', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'vitya', k:'проспект Стачек', h:'Виктор Громов', nick:'Витя · Шатун · Семёныч', p:'Майор убойного отдела. Афган за плечами, нарды на кухне, Найда под столом. Не врёт никогда, поэтому чаще молчит.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'В гости к Вите →', credit:'персонаж <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'lesha', k:'Кировский район', h:'Алексей Тихонов', nick:'Лёша · Лёшка', p:'Майор районного угрозыска, друг Вити с первого класса и брат по армии. Живёт у себя, но вечерами всегда у Громова на кухне.', img:'assets/portrait/lesha.webp', pos:'50% 20%', to:FLAT + '?door#/bots', go:'Найти на кухне у Вити →', credit:'персонаж <a href="https://t.me/milkiwaywlw" target="_blank" rel="noopener">Milkiway</a>'},
-      {who:'vetrov', k:'скоро', h:'Роман Ветров', nick:'хирург экстренной хирургии', p:'Его дверь пока закрыта. Бот в планах.', soon:true},
-      {who:'zaidel', k:'скоро', h:'Миша Зайдель', nick:'корреспондент «Делового Петербурга»', p:'Его дверь пока закрыта. Бот в планах.', soon:true}
-    ],
-    ads:[
-      {k:'новичкам', h:'Как подключить', p:'Что скачать и куда нажать, чтобы начать играть. Пошагово, без паники.', to:'#/start', s:'подключить', first:true},
-      {k:'кто есть кто', h:'Персонажи', p:'Личные дела героев: характер, фразы, связи и с кем лучше не спорить.', to:'#/bots', s:'персонажи'},
-      {k:'с чего начать', h:'Старты', p:'Готовые первые сцены. Выбирайте любую и сразу в игру.', to:'#/starty', s:'старты'},
-      {k:'соседи и бандиты', h:'Люди', p:'Коллеги, соседи, рыночные и криминальные: все, кого встретите в игре.', to:'#/lyudi', s:'люди'},
-      {k:'карта', h:'Город', p:'Петербург-96: где живут, где работают и где лучше не гулять вечером.', to:'#/gorod', s:'город'},
-      {k:'альбомы', h:'Фотоархив', p:'Снимки из семейных альбомов. Некоторые лучше не показывать маме.', to:'#/archive', s:'фотоархив'},
-      {k:'для служебного пользования', h:'Дело', p:'Материалы уголовного дела. Улики, протоколы и пометки на полях.', to:'#/delo', s:'дело'},
-      {k:'кто всё это придумал', h:'О проекте', p:'Как появились «Лихие», кто их пишет и где следить за новостями.', to:'#/about', s:'о проекте'},
-      {k:'частное', h:'Ремонт телевизоров', p:'На дому, быстро, почти честно. Спросить Михалыча.', gag:true, s:'тел. 2-12-85'},
-      {k:'куплю', h:'Ваучер', p:'Дорого. Обращаться в ларёк у метро, спросить Гошу.', gag:true, s:'ларёк у метро'},
-      {k:'сдаётся', h:'Комната', p:'Тихо, рядом метро. Ворам не беспокоиться: сосед майор.', gag:true, s:'спросить Валю'},
-      {k:'уроки', h:'Гитара во дворе', p:'«Кино», «Наутилус», «ДДТ». Три аккорда за вечер, остальное по ходу.', gag:true, s:'после 19:00'}
+      {who:'vetrov', k:'скоро', h:'Роман Ветров', nick:'хирург экстренной хирургии', p:'Бот в планах.', img:'assets/oleg/npc/vetrov.webp', pos:'50% 18%', tape:'Его дверь пока закрыта', soon:true},
+      {who:'zaidel', k:'скоро', h:'Миша Зайдель', nick:'корреспондент «Делового Петербурга»', p:'Бот в планах.', img:'assets/oleg/npc/zaidel.webp', pos:'50% 18%', tape:'Его дверь пока закрыта', soon:true}
     ]
   },
   en:{
-    sub:'Saint Petersburg, 1996', skip:'click to come in', navRes:'Residents', navBoard:'Notice board',
+    sub:'Saint Petersburg, 1996', skip:'click to come in',
     hint:'Hover over a door: they’re expecting you', hintTouch:'Swipe the street · tap a door', switchAria:'Doors', swL:'Gromov', swM:'Street', swR:'Barinov',
     resH:'Residents', resSub:'Who lives behind these doors. Each has a bot, a flat and secrets of their own.',
-    boardH:'Notice board', boardSub:'Every section of the site. You can go straight there without knocking.',
     foot:'Likhiye · roleplay bots · Saint Petersburg, 1996',
     names:{lesha:'Lyosha', vitya:'Vitya', oleg:'Oleg'},
     doorL:'Gromov’s door: enter Vitya and Lyosha’s flat', doorR:'Barinov’s door: enter Oleg’s flat',
     plateL:'<i>flat 14</i>GROMOV', noteL:'Lyosha’s here too. Knock louder, Naida will get it!',
-    plateR:'O.&nbsp;L.&nbsp;BARINOV', tagR:'bot in the works', go:'Come in →',
+    plateR:'O.&nbsp;L.&nbsp;BARINOV', go:'Come in →',
+    mTabR:'Oleg Barinov', mTabRSub:'Vasilievsky Isl.', mTabL:'Vitya & Lyosha', mTabLSub:'Stachek Ave, 14',
+    mKickR:'Vasilievsky Island · White Nights casino', mHeadR:'Oleg Barinov', mNickR:'Olezha · Barin', mSayHeadR:'OLEG', mCtaR:'Visit Oleg →', mHintR:'Tap Oleg to hear him. Tap the door to come in.', mSpeakR:'Talk to Oleg',
+    mKickL:'Stachek Ave, flat 14 · homicide & CID', mHeadL:'Vitya & Lyosha', mNickL:'Gromov · Tikhonov', mSayHeadL:'VITYA · LYOSHA', mCtaL:'Visit Vitya & Lyosha →', mHintL:'Tap Vitya or Lyosha to hear them. Tap the door to come in.', mSpeakL:'Talk to Vitya and Lyosha',
     L:[
       [['lesha','Vitya, it’s for you!'],['vitya','It’s open. Come in.']],
       [['vitya','Looking for me, citizen?'],['lesha','Don’t be scared, he’s always like that.']],
@@ -643,29 +761,15 @@ const T = {
     R:[
       [['oleg','After you, mademoiselle. The door, as you see, is open.']],
       [['oleg','Just in time for dinner, madam. Aunt Zina, we have guests!']],
-      [['oleg','The bot is still in the works, but I can show you the flat. Just don’t wake Daisy.']],
+      [['oleg','Leave your coat in the hall. Just don’t wake Daisy — she’s in charge tonight.']],
       [['oleg','Wipe your feet. This isn’t Stachek.']]
     ],
     cast:[
-      {who:'oleg', k:'Vasilievsky Island', h:'Oleg Barinov', nick:'Olezha · Barin', p:'Owner of the White Nights casino and an almost respectable firm. Vitya’s friend from the same Stachek courtyard: once the smallest kid behind the garages.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'Visit Oleg →', stamp:'in the works', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
+      {who:'oleg', k:'Vasilievsky Island', h:'Oleg Barinov', nick:'Olezha · Barin', p:'Owner of the White Nights casino and an almost respectable firm. Vitya’s friend from the same Stachek courtyard: once the smallest kid behind the garages.', img:'assets/ref/barinov.jpg', pos:'50% 18%', to:OLEG + '?door', go:'Visit Oleg →', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'vitya', k:'Stachek Avenue', h:'Viktor Gromov', nick:'Vitya · Shatun · Semyonych', p:'Homicide major. Afghanistan behind him, backgammon in the kitchen, Naida under the table. Never lies, so he mostly keeps quiet.', img:'assets/portrait/viktor.webp', pos:'50% 22%', to:FLAT + '?door', go:'Visit Vitya →', credit:'character by <a href="https://t.me/sillysloppy" target="_blank" rel="noopener">Sloppy</a>'},
       {who:'lesha', k:'Kirovsky district', h:'Alexei Tikhonov', nick:'Lyosha · Lyoshka', p:'District CID major, Vitya’s friend since first grade and his army brother. Has his own place, but spends every evening in Gromov’s kitchen.', img:'assets/portrait/lesha.webp', pos:'50% 20%', to:FLAT + '?door#/bots', go:'Find him in Vitya’s kitchen →', credit:'character by <a href="https://t.me/milkiwaywlw" target="_blank" rel="noopener">Milkiway</a>'},
-      {who:'vetrov', k:'soon', h:'Roman Vetrov', nick:'emergency hospital surgeon', p:'His door is still closed. The bot is planned.', soon:true},
-      {who:'zaidel', k:'soon', h:'Misha Zaidel', nick:'Delovoy Peterburg reporter', p:'His door is still closed. The bot is planned.', soon:true}
-    ],
-    ads:[
-      {k:'new here?', h:'How to connect', p:'What to download and where to click to start playing. Step by step, no panic.', to:'#/start', s:'connect', first:true},
-      {k:'who is who', h:'Characters', p:'Personal files: temper, quotes, connections and who not to argue with.', to:'#/bots', s:'characters'},
-      {k:'where to begin', h:'Starts', p:'Ready-made opening scenes. Pick any and jump in.', to:'#/starty', s:'starts'},
-      {k:'neighbours & crooks', h:'People', p:'Colleagues, neighbours, market traders and gangsters you will meet in play.', to:'#/lyudi', s:'people'},
-      {k:'map', h:'The city', p:'Petersburg ’96: where they live, where they work and where not to walk at night.', to:'#/gorod', s:'city'},
-      {k:'albums', h:'Photo archive', p:'Snapshots from family albums. Some better kept from Mum.', to:'#/archive', s:'archive'},
-      {k:'official use only', h:'The case', p:'Criminal case files. Evidence, reports and notes in the margins.', to:'#/delo', s:'case'},
-      {k:'who made this', h:'About', p:'How Likhiye began, who writes it and where to follow the news.', to:'#/about', s:'about'},
-      {k:'private ad', h:'TV repair', p:'House calls, fast, almost honest. Ask for Mikhalych.', gag:true, s:'tel. 2-12-85'},
-      {k:'buying', h:'Vouchers', p:'Top price. Ask for Gosha at the kiosk by the metro.', gag:true, s:'metro kiosk'},
-      {k:'room to let', h:'A room', p:'Quiet, near the metro. Burglars needn’t bother: the neighbour is a police major.', gag:true, s:'ask for Valya'},
-      {k:'lessons', h:'Guitar in the yard', p:'Kino, Nautilus, DDT. Three chords in one evening, the rest as you go.', gag:true, s:'after 7 pm'}
+      {who:'vetrov', k:'soon', h:'Roman Vetrov', nick:'emergency hospital surgeon', p:'The bot is planned.', img:'assets/oleg/npc/vetrov.webp', pos:'50% 18%', tape:'His door is still closed', soon:true},
+      {who:'zaidel', k:'soon', h:'Misha Zaidel', nick:'Delovoy Peterburg reporter', p:'The bot is planned.', img:'assets/oleg/npc/zaidel.webp', pos:'50% 18%', tape:'His door is still closed', soon:true}
     ]
   }
 }[LANG];
@@ -857,7 +961,7 @@ function drawBg(){
 
 /* ============ СЦЕНА ============ */
 if (CONFIG.bgImage){ const im = new Image(); im.className = 'bg-img'; im.alt = ''; im.src = CONFIG.bgImage; scene.prepend(im); stage.classList.add('painted'); }
-drawBg();
+let bgDrawn = false; const ensureDesktopBg = () => { if (!bgDrawn && innerWidth > 760){ bgDrawn = true; drawBg(); } }; ensureDesktopBg(); addEventListener('resize', ensureDesktopBg, {passive:true});
 
 const W = 1600, H = 900;
 const doors = {};
@@ -867,7 +971,7 @@ const doors = {};
   a.setAttribute('aria-label', T['door' + side]);
   a.style.cssText = `--l:${pct(d.x, W)};--t:${pct(d.y, H)};--w:${pct(d.w, W)};--h:${pct(d.h, H)}`;
   a.innerHTML = `<span class="halo"></span><span class="crack"></span><span class="spill"></span><span class="under"></span>` +
-    (side === 'L' ? `<span class="plateL">${T.plateL}</span><span class="noteL">${T.noteL}</span>` : `<span class="plateR">${T.plateR}</span><span class="tagR">${T.tagR}</span>`);
+    (side === 'L' ? `<span class="plateL">${T.plateL}</span><span class="noteL">${T.noteL}</span>` : `<span class="plateR">${T.plateR}</span>`);
   stage.appendChild(a); doors[side] = a;
 });
 CONFIG.lamps.forEach(l => { const e = document.createElement('div'); e.className = 'lamp ' + (l.cls || ''); e.style.cssText = `--l:${pct(l.x, W)};--t:${pct(l.y, H)};--s:${pct(l.s, W)}`; stage.appendChild(e); });
@@ -993,11 +1097,15 @@ requestAnimationFrame(fit);
 
 /* ---------- дождь и окна ---------- */
 const cv = $('#rain'), cx2 = cv.getContext('2d');
-let drops = [], raining = !REDUCED, visible = true;
-function sizeRain(){
+let drops = [], raining = !REDUCED, visible = true, lastRainW = 0;
+function sizeRain(force = false){
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  if (!force && innerWidth <= 760 && lastRainW && Math.abs(w - lastRainW) < 4) return;
+  lastRainW = w;
   const dpr = Math.min(devicePixelRatio || 1, 1.5);
-  cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
-  const n = Math.min(innerWidth <= 760 ? 28 : 120, Math.round(cv.width * cv.height / 9000));
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const n = Math.min(innerWidth <= 760 ? 26 : 120, Math.round(cv.width * cv.height / 9000));
   drops = Array.from({length:n}, () => ({x:Math.random() * cv.width, y:Math.random() * cv.height, l:6 + Math.random() * 14, v:5 + Math.random() * 6, a:.15 + Math.random() * .35}));
 }
 function rain(){
@@ -1011,7 +1119,7 @@ function rain(){
   }
   requestAnimationFrame(rain);
 }
-if (raining){ sizeRain(); addEventListener('resize', sizeRain); rain(); new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(scene); }
+if (raining){ sizeRain(true); addEventListener('resize', () => sizeRain(false), {passive:true}); rain(); new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(scene); }
 const winList = [...document.querySelectorAll('#wins rect')];
 if (winList.length && !REDUCED) setInterval(() => { if (document.hidden) return; const w = winList[Math.floor(Math.random() * winList.length)]; w.style.transition = 'opacity 1.2s'; w.style.opacity = w.style.opacity === '0' ? '' : '0'; }, 1400);
 document.querySelectorAll('#bg .blink').forEach((b, i) => b.animate ? b.animate([{opacity:1}, {opacity:.15}, {opacity:1}], {duration:1800 + i * 300, iterations:Infinity}) : 0);
@@ -1020,60 +1128,141 @@ document.querySelectorAll('#bg .blink').forEach((b, i) => b.animate ? b.animate(
 /* ============ МОБИЛЬНАЯ ВИТРИНА (≤760px) ============ */
 (() => {
   const mhero = $('#mhero'); if (!mhero) return;
-  const track = mhero.querySelector('.mtrack');
   const btns = [...mhero.querySelectorAll('.mswitch button')];
-  const dots = [...mhero.querySelectorAll('.mdots i')];
+  const dots = [...mhero.querySelectorAll('.mdots button')];
+  const cards = {
+    R: mhero.querySelector('.mcard[data-side="R"]'),
+    L: mhero.querySelector('.mcard[data-side="L"]')
+  };
   const order = ['R', 'L'];
-  const idxMap = {R: -1, L: -1};
-  const nextLine = side => {
-    const sets = T[side];
-    idxMap[side] = (idxMap[side] + 1) % sets.length;
-    const card = mhero.querySelector(`.mcard[data-side="${side}"]`);
-    if (!card) return;
-    const pair = sets[idxMap[side]];
-    card.querySelector('.msay b').textContent = pair.map(([w]) => T.names[w]).join(' · ');
-    card.querySelector('.msay p').textContent = pair.length === 1 ? pair[0][1] : pair.map(([w, l]) => `${T.names[w]}: ${l}`).join(' ');
+  const state = {
+    R: {idx: -1, timers: [], resetT: null},
+    L: {idx: -1, timers: [], resetT: null}
   };
-  nextLine('R'); nextLine('L');
-  const syncUI = idx => {
-    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
-    dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+  const setDoorHref = (side, href) => {
+    const c = cards[side]; if (!c) return;
+    c.querySelectorAll('.mdoor-hit, .mcta').forEach(a => { a.href = href; });
   };
-  const goCard = idx => {
-    const card = track.querySelector(`.mcard[data-side="${order[idx]}"]`);
-    if (!card) return;
-    track.scrollTo({left: card.offsetLeft - 22, behavior: REDUCED ? 'auto' : 'smooth'});
-    syncUI(idx);
+  setDoorHref('R', OLEG + '?door');
+  setDoorHref('L', FLAT + '?door');
+
+  const clearSide = side => {
+    const st = state[side];
+    st.timers.forEach(clearTimeout);
+    st.timers = [];
+    if (st.resetT){ clearTimeout(st.resetT); st.resetT = null; }
   };
-  btns.forEach((b, i) => b.addEventListener('click', () => goCard(i)));
+  const restPose = side => {
+    const c = cards[side]; if (!c) return;
+    c.classList.remove('is-talking');
+    c.querySelectorAll('.mhero-fig, .mdoor-hit').forEach(el => el.classList.remove('act'));
+  };
+  const speakMobile = side => {
+    const c = cards[side]; if (!c) return;
+    const st = state[side], sets = T[side];
+    clearSide(side);
+    let k; do { k = Math.floor(Math.random() * sets.length); } while (sets.length > 1 && k === st.idx);
+    st.idx = k;
+    const seq = sets[k];
+    const head = c.querySelector('.msay > b');
+    const linesBox = c.querySelector('.msay-lines');
+    c.classList.add('is-talking');
+    c.querySelectorAll('.mhero-fig, .mdoor-hit').forEach(el => el.classList.add('act'));
+    if (head) head.textContent = side === 'R' ? T.names.oleg : `${T.names.vitya} · ${T.names.lesha}`;
+    linesBox.innerHTML = '';
+
+    const typeInto = (target, text, done) => {
+      target.textContent = '';
+      if (REDUCED){ target.textContent = text; done(); return; }
+      target.classList.add('typing');
+      let i = 0;
+      const tick = () => {
+        target.textContent = text.slice(0, ++i);
+        if (i < text.length){
+          const ch = text[i - 1];
+          st.timers.push(setTimeout(tick, 24 + (/[,.!?—]/.test(ch) ? 105 : 0)));
+        } else {
+          target.classList.remove('typing');
+          done();
+        }
+      };
+      tick();
+    };
+
+    const runLine = li => {
+      if (li >= seq.length){
+        st.resetT = setTimeout(() => restPose(side), 2000);
+        return;
+      }
+      const [who, line] = seq[li];
+      const p = document.createElement('p');
+      p.className = 'mline';
+      let span;
+      if (seq.length > 1){
+        const tag = document.createElement('i');
+        tag.textContent = T.names[who] + ': ';
+        p.appendChild(tag);
+        span = document.createElement('span');
+        span.className = 't';
+        p.appendChild(span);
+      } else {
+        span = p;
+      }
+      linesBox.appendChild(p);
+      typeInto(span, line, () => {
+        st.timers.push(setTimeout(() => runLine(li + 1), seq.length > 1 && li < seq.length - 1 ? 280 : 0));
+      });
+    };
+    runLine(0);
+  };
+
+  let curIdx = 0;
+  const showIdx = idx => {
+    curIdx = (idx + order.length) % order.length;
+    order.forEach((side, i) => {
+      cards[side]?.classList.toggle('is-on', i === curIdx);
+      if (i !== curIdx){ clearSide(side); restPose(side); }
+    });
+    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === curIdx)));
+    dots.forEach((d, i) => d.classList.toggle('on', i === curIdx));
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => showIdx(i)));
+  dots.forEach((d, i) => d.addEventListener('click', () => showIdx(i)));
+
+  // горизонтальный свайп без вмешательства в вертикальный скролл (pan-y)
+  let swX = 0, swY = 0, swOn = false;
+  mhero.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1) return;
+    swX = e.touches[0].clientX; swY = e.touches[0].clientY; swOn = true;
+  }, {passive: true});
+  mhero.addEventListener('touchend', e => {
+    if (!swOn || !e.changedTouches.length) return;
+    swOn = false;
+    const dx = e.changedTouches[0].clientX - swX;
+    const dy = e.changedTouches[0].clientY - swY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.8){
+      showIdx(curIdx + (dx < 0 ? 1 : -1));
+    }
+  }, {passive: true});
+
   mhero.addEventListener('click', e => {
-    const nx = e.target.closest('.mnext');
-    if (nx){ e.stopPropagation(); nextLine(nx.dataset.side); return; }
-    const st = e.target.closest('.mstage');
-    if (st){ nextLine(st.dataset.side); return; }
-    const cta = e.target.closest('.mcta');
-    if (cta){
+    const door = e.target.closest('.mdoor-hit, .mcta');
+    if (door){
       e.preventDefault();
       if (leaving) return;
       leaving = true;
-      location.href = cta.href;
+      const side = door.dataset.side || door.closest('.mcard')?.dataset.side;
+      if (side) cards[side]?.querySelector('.mdoor-hit')?.classList.add('act');
+      setTimeout(() => { location.href = door.href; }, REDUCED ? 0 : 220);
+      return;
+    }
+    const fig = e.target.closest('.mhero-fig');
+    if (fig){
+      e.preventDefault();
+      speakMobile(fig.dataset.side);
     }
   });
-  let mRaf = 0;
-  track.addEventListener('scroll', () => {
-    if (mRaf) return;
-    mRaf = requestAnimationFrame(() => {
-      mRaf = 0;
-      const cards = [...track.querySelectorAll('.mcard')];
-      const mid = track.scrollLeft + track.clientWidth / 2;
-      let best = 0, bd = Infinity;
-      cards.forEach((c, i) => {
-        const d = Math.abs((c.offsetLeft + c.offsetWidth / 2) - mid);
-        if (d < bd){ bd = d; best = i; }
-      });
-      syncUI(best);
-    });
-  }, {passive: true});
+  addEventListener('pageshow', e => { if (e.persisted){ leaving = false; order.forEach(restPose); } });
 })();
 
 /* ============ ЖИЛЬЦЫ ============ */
@@ -1082,22 +1271,10 @@ T.cast.forEach((c, i) => {
   const el = document.createElement('article');
   el.className = 'card' + (c.soon ? ' soon' : '');
   el.style.setProperty('--r', tilt[i % tilt.length] + 'deg');
-  el.innerHTML = `<div class="ph" style="--pos:${c.pos || '50% 25%'}">${c.soon ? '<span>?</span>' : `<img src="${c.img}" alt="" loading="lazy">`}${c.stamp ? `<span class="stamp">${c.stamp}</span>` : ''}</div>
+  el.innerHTML = `<div class="ph" style="--pos:${c.pos || '50% 25%'}">${c.img ? `<img src="${c.img}" alt="" loading="lazy">` : '<span class="q">?</span>'}${c.tape ? `<span class="soon-tape"><span>${c.tape}</span></span>` : ''}${c.stamp ? `<span class="stamp">${c.stamp}</span>` : ''}</div>
     <div class="k">${c.k}</div><h3>${c.h}</h3><div class="nick">${c.nick}</div><p>${c.p}</p>
     ${c.soon ? '' : `<a class="go" href="${c.to}">${c.go}</a>`}${c.credit ? `<span class="credit">${c.credit}</span>` : ''}`;
   cast.appendChild(el);
-});
-
-/* ============ ДОСКА ============ */
-const ads = $('#ads'), tilt2 = [-1.6, 1.2, -.6, 1.8, -1.2, .8, -1.8, 1.4, -.8, 1.6, -1.1, .9];
-T.ads.forEach((a, i) => {
-  const el = document.createElement(a.gag ? 'div' : 'a');
-  el.className = 'ad' + (a.first ? ' first' : '') + (a.gag ? ' gag' : '');
-  el.style.setProperty('--r', tilt2[i % tilt2.length] + 'deg');
-  if (!a.gag) el.href = FLAT + '?door' + a.to;
-  const torn = new Set([(i * 3) % 6, (i * 5 + 2) % 6]);
-  el.innerHTML = `<div class="k">${a.k}</div><h3>${a.h}</h3><p>${a.p}</p><div class="strips" aria-hidden="true">${Array.from({length:6}, (_, j) => `<span class="${torn.has(j) && !a.first ? 'torn' : ''}">${a.s}</span>`).join('')}</div>`;
-  ads.appendChild(el);
 });
 
 /* ============ ПЛАСТИНКА (раз за визит) ============ */
