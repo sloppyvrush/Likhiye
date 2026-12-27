@@ -254,7 +254,7 @@ body.talking .top{opacity:.15}
 
 /* ================= ДОСКА ================= */
 .board{width:min(1240px, calc(100vw - 32px)); margin:56px auto 0; padding:30px clamp(16px,3vw,36px) 36px; border-radius:6px;
-  background:#5f6f5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-color:#5a6a56; background-image:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,244,210,.09), transparent 62%), repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
   border:14px solid #3b2a1c; box-shadow:inset 0 0 40px rgba(0,0,0,.45), 0 20px 40px rgba(0,0,0,.5)}
 .board h2{margin:0; font:400 clamp(26px,3.4vw,38px)/1.1 var(--display); color:#f1e6c9; letter-spacing:.04em; text-align:center; text-shadow:0 2px 0 rgba(0,0,0,.5)}
 .board .bsub{margin:6px 0 26px; text-align:center; color:#dfe3cf; font:italic 16px var(--serif)}
@@ -335,6 +335,97 @@ footer a{color:#d9c9a4}
   .board{border-width:10px}
 }
 @media (max-width:380px){ .ads{grid-template-columns:1fr} }
+
+/* ================= МОБИЛЬНАЯ ВИТРИНА (≤760px) ================= */
+.mhero{display:none}
+@media (max-width:760px){
+  .top{position:relative; z-index:20; padding:10px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); gap:6px; align-items:center}
+  .top .brand{display:none}
+  .top .nav{display:inline-flex; align-items:center; min-height:40px; font-size:14.5px; padding:0 10px; border:1px solid rgba(231,214,176,.22); border-radius:20px; background:rgba(7,11,20,.46); white-space:nowrap}
+  .top .lang{margin-left:auto; min-width:44px; min-height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0 10px; font-size:13px; border-radius:20px; background:rgba(7,11,20,.65)}
+  body.talking .top{opacity:1}
+  .scene{height:auto!important; min-height:100svh; padding:0 0 18px; display:flex; flex-direction:column; gap:0; overflow:visible!important}
+  .scene::after{display:none!important}
+  .scroller,.hint,.switch,.dlg,.fog,.film{display:none!important}
+  .scene > .bg-img{object-position:50% 42%; opacity:.58}
+  .vignette{background:linear-gradient(180deg, rgba(5,8,15,.48) 0%, rgba(5,8,15,.18) 32%, rgba(5,8,15,.72) 72%, var(--night) 100%)}
+  .lead{position:relative!important; top:auto!important; z-index:12; margin:6px 0 8px; padding:0 16px; opacity:1!important}
+  .scene.talking .lead{opacity:1!important}
+  .lead h1{font-size:clamp(34px, 10vw, 44px); line-height:.98; color:#f4e6c2; text-shadow:0 3px 12px rgba(0,0,0,.85)}
+  .lead h1 span,.lead .sub{animation:none!important; opacity:1!important; transform:none!important}
+  .lead .sub{font-size:14.5px; margin-top:4px; color:#e5d3a8}
+  .mhero{display:grid; gap:10px; position:relative; z-index:14; width:100%; padding-bottom:6px}
+  .mswitch{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:0 14px; padding:4px; border-radius:28px; background:rgba(7,11,20,.82); border:1px solid rgba(231,214,176,.28)}
+  .mswitch button{min-height:44px; padding:6px 10px; border:1px solid transparent; border-radius:24px; background:none; color:#dfd0ab; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; cursor:pointer; transition:background .2s, color .2s, border-color .2s}
+  .mswitch button b{font:700 15.5px/1.08 var(--hand); letter-spacing:.01em}
+  .mswitch button small{font:10px/1 var(--mono); letter-spacing:.05em; opacity:.82}
+  .mswitch button[aria-pressed="true"]{background:linear-gradient(180deg,#f0e0ba,#dfc792); color:#182033; border-color:rgba(224,162,58,.65); box-shadow:0 3px 10px rgba(0,0,0,.35)}
+  .mswitch button[aria-pressed="true"] small{color:#4d3818; opacity:1}
+  .mtrack{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding:2px 22px 8px; scrollbar-width:none; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch}
+  .mtrack::-webkit-scrollbar{display:none}
+  .mcard{flex:0 0 calc(100vw - 44px); max-width:396px; scroll-snap-align:center; display:flex; flex-direction:column; border-radius:14px; overflow:hidden; background:linear-gradient(180deg,#121c2a 0%,#0c121b 100%); border:1.5px solid rgba(224,162,58,.44); box-shadow:0 16px 34px rgba(0,0,0,.62)}
+  .mcard.is-oleg{background:linear-gradient(180deg,#13221f 0%,#0b1311 100%); border-color:rgba(201,162,76,.62)}
+  .mstage{position:relative; height:clamp(250px, 41svh, 336px); overflow:hidden; cursor:pointer; display:flex; align-items:flex-end; justify-content:center;
+    background:radial-gradient(ellipse 75% 75% at 50% 48%, rgba(255,204,126,.22), rgba(10,16,24,.94) 76%)}
+  .mcard.is-oleg .mstage{background:radial-gradient(ellipse 72% 72% at 38% 45%, rgba(241,208,128,.24), transparent 64%), linear-gradient(180deg,#182f29 0%,#0e1916 74%,#080d0b 100%)}
+  .mcard.is-gromov .mstage{background:radial-gradient(ellipse 78% 72% at 50% 42%, rgba(255,190,110,.20), transparent 66%), linear-gradient(180deg,#1d2633 0%,#12161e 74%,#090b0f 100%)}
+  .mfloor{position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(180deg, rgba(255,200,120,.08), rgba(0,0,0,.65) 92%); border-top:1px solid rgba(255,220,160,.16)}
+  .mdoor{position:absolute; bottom:10px; border-radius:4px 4px 0 0; box-shadow:0 12px 24px rgba(0,0,0,.65), 0 0 26px rgba(255,190,100,.14)}
+  .mdoor-r{left:6%; width:42%; height:84%; background:linear-gradient(90deg,#2a170c,#4b2b16 48%,#2a170c); border:3px solid #2b2622; border-top:6px solid #b88f3a}
+  .mdoor-r::after{content:""; position:absolute; left:50%; top:0; bottom:0; width:2px; background:#1a0f07; transform:translateX(-50%)}
+  .mdoor-r .mpl{position:absolute; left:50%; top:14%; transform:translateX(-50%); width:92%; padding:5px 4px; text-align:center; white-space:nowrap;
+    background:linear-gradient(160deg,#f5de9a,#b88f3a 55%,#9c7426); color:#321f04; border-radius:2px; box-shadow:0 2px 6px rgba(0,0,0,.6);
+    font:700 10.5px/1.1 var(--serif); letter-spacing:.05em}
+  .mdoor-r .mtg{position:absolute; left:50%; top:46%; transform:translateX(-50%) rotate(3deg); padding:4px 7px; background:#f4ecd6; color:#7a1c14; border-radius:2px; font:700 10px/1.1 var(--mono); white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .mdoor-l{left:50%; transform:translateX(-50%); width:34%; height:82%; background:linear-gradient(135deg,#5a3022,#3a1d16 62%,#28130e); border:3px solid #2a2621; border-top:5px solid #48463e}
+  .mdoor-l .mpl{position:absolute; left:50%; top:20%; transform:translateX(-50%); width:90%; padding:4px 3px; text-align:center;
+    background:linear-gradient(160deg,#d8dbd8,#9aa09c 60%,#c6c9c6); color:#222629; border-radius:2px; box-shadow:0 2px 5px rgba(0,0,0,.55);
+    font:700 10px/1.1 var(--mono); letter-spacing:.04em}
+  .mdoor-l .mpl i{display:block; font:400 8.5px/1.1 var(--mono); color:#414548; font-style:normal}
+  .mdoor-l .mnt{position:absolute; left:50%; top:42%; transform:translateX(-50%) rotate(-3deg); width:88%; padding:4px 4px 5px; text-align:center; background:#efe6cc; color:#1f2f6b; font:700 10.5px/1.05 var(--script); box-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .mfig{position:absolute; bottom:4px; width:auto; max-width:none; pointer-events:none; filter:drop-shadow(0 12px 18px rgba(0,0,0,.62))}
+  .mfig-oleg{height:94%; right:-1%}
+  .mfig-lesha{height:89%; left:-1%}
+  .mfig-vitya{height:92%; right:-2%; transform:scaleX(-1)}
+  .mstamp{position:absolute; left:10px; top:10px; padding:4px 8px; border:1.5px solid rgba(241,216,142,.72); border-radius:3px; background:rgba(8,16,14,.84); color:#f4e0a0; font:700 10px/1.1 var(--mono); letter-spacing:.08em; text-transform:uppercase}
+  .mbody{padding:12px 14px 14px; display:grid; gap:9px}
+  .mkick{font:700 10.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#c8b482}
+  .mhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap}
+  .mhead h2{margin:0; font:700 24px/1.05 var(--hand); color:#f6ecd1}
+  .mhead span{font:italic 14px/1.2 var(--serif); color:#cdb98d}
+  .msay{position:relative; min-height:76px; padding:9px 12px 10px; background:#f4ecd6; color:#1e263b; border-radius:10px; border:1.5px solid #c9a75a; display:flex; flex-direction:column; gap:3px}
+  .msay-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .msay b{font:700 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#9c221b}
+  .mnext{min-height:28px; padding:2px 8px; border:1px solid rgba(156,34,27,.32); border-radius:14px; background:rgba(255,255,255,.65); color:#7d1c16; font:700 11px/1 var(--mono); cursor:pointer}
+  .msay p{margin:0; font:600 16.5px/1.24 var(--hand); color:#1f2a46}
+  .mcta{width:100%; min-height:46px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; text-decoration:none;
+    background:linear-gradient(180deg,#b52d24,#821b15); border:1px solid #f1d88e; color:#fff5df; font:700 19px/1 var(--hand); letter-spacing:.02em; box-shadow:0 8px 18px rgba(0,0,0,.45)}
+  .mcard.is-oleg .mcta{background:linear-gradient(180deg,#20483c,#112922); border-color:#e4c472; color:#f9ecc4}
+  .mdots{display:flex; justify-content:center; align-items:center; gap:8px; margin-top:2px}
+  .mdots i{width:8px; height:8px; border-radius:50%; background:rgba(231,214,176,.28); transition:width .2s, background .2s}
+  .mdots i.on{width:22px; border-radius:4px; background:var(--amber)}
+}
+@media (max-width:640px){
+  .cast{grid-template-columns:1fr!important; gap:12px!important}
+  .card{display:grid!important; grid-template-columns:104px minmax(0,1fr); gap:0 13px; padding:12px!important; transform:none!important; align-items:start}
+  .card:not(.soon):hover,.card:focus-within{transform:none!important}
+  .card .ph{grid-row:1 / span 6; aspect-ratio:3/4; border-radius:2px}
+  .card .ph .stamp{right:4px; bottom:4px; font-size:9px; padding:3px 5px}
+  .card .k{margin-top:0; font-size:10px}
+  .card h3{font-size:21px; margin:2px 0 1px}
+  .card .nick{font-size:13px}
+  .card p{font-size:13.5px; line-height:1.4; margin:5px 0 0}
+  .card .go{margin-top:8px; min-height:38px; display:inline-flex; align-items:center; font-size:19px}
+  .card .credit{margin-top:2px}
+  .card.soon{grid-template-columns:72px minmax(0,1fr)}
+  .card.soon .ph span{font-size:38px}
+  .ad{transform:none!important}
+  .ad:hover,.ad:focus-visible{transform:none!important}
+}
+@media (hover:none), (pointer:coarse){
+  .fog{display:none!important}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important; transition-duration:.01s!important}
   .rain{display:none}
@@ -400,6 +491,43 @@ footer a{color:#d9c9a4}
     <div class="lead">
       <h1 id="hMain" aria-label="Лихие"><span style="animation-delay:.1s">Л</span><span style="animation-delay:.2s">и</span><span style="animation-delay:.3s">х</span><span style="animation-delay:.4s">и</span><span style="animation-delay:.5s">е</span></h1>
       <p class="sub" data-t="sub">Петербург, 1996-й</p>
+    </div>
+        <div class="mhero" id="mhero">
+      <div class="mswitch" role="group" aria-label="Выбрать дверь">
+        <button type="button" data-idx="0" aria-pressed="true"><b>Олег Баринов</b><small>Васильевский о.</small></button>
+        <button type="button" data-idx="1" aria-pressed="false"><b>Витя и Лёша</b><small>пр. Стачек, 14</small></button>
+      </div>
+      <div class="mtrack" id="mtrack">
+        <article class="mcard is-oleg" data-side="R">
+          <div class="mstage" data-side="R" role="button" tabindex="0" aria-label="Ещё реплика Олега">
+            <div class="mfloor" aria-hidden="true"></div>
+            <div class="mdoor mdoor-r" aria-hidden="true"><span class="mpl">О.&nbsp;Л.&nbsp;БАРИНОВ</span><span class="mtg">бот в работе</span></div>
+            <img class="mfig mfig-oleg" src="assets/main/oleg-hover.webp" alt="Олег Баринов" loading="eager">
+            <span class="mstamp">бот в работе</span>
+          </div>
+          <div class="mbody">
+            <div class="mkick">Васильевский остров · казино «Белые ночи»</div>
+            <div class="mhead"><h2>Олег Баринов</h2><span>Олежа · Барин</span></div>
+            <div class="msay"><div class="msay-top"><b>ОЛЕГ</b><button type="button" class="mnext" data-side="R">↻ ещё реплика</button></div><p></p></div>
+            <a class="mcta" href="oleg.html?door">В гости к Олегу →</a>
+          </div>
+        </article>
+        <article class="mcard is-gromov" data-side="L">
+          <div class="mstage" data-side="L" role="button" tabindex="0" aria-label="Ещё реплика Вити и Лёши">
+            <div class="mfloor" aria-hidden="true"></div>
+            <div class="mdoor mdoor-l" aria-hidden="true"><span class="mpl"><i>кв. 14</i>ГРОМОВ</span><span class="mnt">Лёша тоже тут!</span></div>
+            <img class="mfig mfig-lesha" src="assets/main/lesha-hover.webp" alt="Алексей Тихонов" loading="eager">
+            <img class="mfig mfig-vitya" src="assets/main/vitya-hover.webp" alt="Виктор Громов" loading="eager">
+          </div>
+          <div class="mbody">
+            <div class="mkick">пр. Стачек, кв. 14 · убойный и угрозыск</div>
+            <div class="mhead"><h2>Витя и Лёша</h2><span>Громов · Тихонов</span></div>
+            <div class="msay"><div class="msay-top"><b>ВИТЯ</b><button type="button" class="mnext" data-side="L">↻ ещё диалог</button></div><p></p></div>
+            <a class="mcta" href="gromov.html?door">В гости к Вите и Лёше →</a>
+          </div>
+        </article>
+      </div>
+      <div class="mdots" aria-hidden="true"><i class="on"></i><i></i></div>
     </div>
     <p class="hint" aria-hidden="true"><span data-t="hint">Наведите на дверь: вас уже ждут</span></p>
     <div class="switch" role="group" aria-label="Двери" data-t-aria="switchAria">
@@ -865,7 +993,7 @@ let drops = [], raining = !REDUCED, visible = true;
 function sizeRain(){
   const dpr = Math.min(devicePixelRatio || 1, 1.5);
   cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
-  const n = Math.round(cv.width * cv.height / 9000);
+  const n = Math.min(innerWidth <= 760 ? 28 : 120, Math.round(cv.width * cv.height / 9000));
   drops = Array.from({length:n}, () => ({x:Math.random() * cv.width, y:Math.random() * cv.height, l:6 + Math.random() * 14, v:5 + Math.random() * 6, a:.15 + Math.random() * .35}));
 }
 function rain(){
@@ -883,6 +1011,66 @@ if (raining){ sizeRain(); addEventListener('resize', sizeRain); rain(); new Inte
 const winList = [...document.querySelectorAll('#wins rect')];
 if (winList.length && !REDUCED) setInterval(() => { if (document.hidden) return; const w = winList[Math.floor(Math.random() * winList.length)]; w.style.transition = 'opacity 1.2s'; w.style.opacity = w.style.opacity === '0' ? '' : '0'; }, 1400);
 document.querySelectorAll('#bg .blink').forEach((b, i) => b.animate ? b.animate([{opacity:1}, {opacity:.15}, {opacity:1}], {duration:1800 + i * 300, iterations:Infinity}) : 0);
+
+
+/* ============ МОБИЛЬНАЯ ВИТРИНА (≤760px) ============ */
+(() => {
+  const mhero = $('#mhero'); if (!mhero) return;
+  const track = mhero.querySelector('.mtrack');
+  const btns = [...mhero.querySelectorAll('.mswitch button')];
+  const dots = [...mhero.querySelectorAll('.mdots i')];
+  const order = ['R', 'L'];
+  const idxMap = {R: -1, L: -1};
+  const nextLine = side => {
+    const sets = T[side];
+    idxMap[side] = (idxMap[side] + 1) % sets.length;
+    const card = mhero.querySelector(`.mcard[data-side="${side}"]`);
+    if (!card) return;
+    const pair = sets[idxMap[side]];
+    card.querySelector('.msay b').textContent = pair.map(([w]) => T.names[w]).join(' · ');
+    card.querySelector('.msay p').textContent = pair.length === 1 ? pair[0][1] : pair.map(([w, l]) => `${T.names[w]}: ${l}`).join(' ');
+  };
+  nextLine('R'); nextLine('L');
+  const syncUI = idx => {
+    btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
+    dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+  };
+  const goCard = idx => {
+    const card = track.querySelector(`.mcard[data-side="${order[idx]}"]`);
+    if (!card) return;
+    track.scrollTo({left: card.offsetLeft - 22, behavior: REDUCED ? 'auto' : 'smooth'});
+    syncUI(idx);
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => goCard(i)));
+  mhero.addEventListener('click', e => {
+    const nx = e.target.closest('.mnext');
+    if (nx){ e.stopPropagation(); nextLine(nx.dataset.side); return; }
+    const st = e.target.closest('.mstage');
+    if (st){ nextLine(st.dataset.side); return; }
+    const cta = e.target.closest('.mcta');
+    if (cta){
+      e.preventDefault();
+      if (leaving) return;
+      leaving = true;
+      location.href = cta.href;
+    }
+  });
+  let mRaf = 0;
+  track.addEventListener('scroll', () => {
+    if (mRaf) return;
+    mRaf = requestAnimationFrame(() => {
+      mRaf = 0;
+      const cards = [...track.querySelectorAll('.mcard')];
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bd = Infinity;
+      cards.forEach((c, i) => {
+        const d = Math.abs((c.offsetLeft + c.offsetWidth / 2) - mid);
+        if (d < bd){ bd = d; best = i; }
+      });
+      syncUI(best);
+    });
+  }, {passive: true});
+})();
 
 /* ============ ЖИЛЬЦЫ ============ */
 const cast = $('#cast'), tilt = [-1.2, .9, -.6, 1.3];

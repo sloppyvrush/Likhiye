@@ -162,7 +162,7 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
 @media (max-width:860px){ .chesswrap{grid-template-columns:minmax(0,1fr)} }
 /* рулетка */
 .rwrap{display:grid; grid-template-columns:minmax(0,430px) 1fr; gap:26px; align-items:center}
-.wheelbox{position:relative; aspect-ratio:1}
+.wheelbox{position:relative; aspect-ratio:1; margin-top:14px}
 .wheelbox svg{width:100%; height:100%; display:block}
 #wheelRot{transform-box:fill-box; transform-origin:center; transition:transform 5.2s cubic-bezier(.12,.6,.1,1)}
 .wheelbox .ptr{position:absolute; left:50%; top:-4px; width:0; height:0; margin-left:-11px; border:11px solid transparent; border-top:22px solid #f1d88e; filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
@@ -203,7 +203,7 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
   .gtabs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; width:100%}
   .gtabs button{min-width:0; min-height:42px; padding:8px 4px; font-size:15.5px; line-height:1.1; white-space:normal; text-align:center}
   .gtable{border-width:7px; border-radius:12px; padding:12px 10px 16px}
-  .osay{gap:10px; min-height:50px; margin-bottom:10px}
+  .osay{gap:10px; min-height:50px; margin-bottom:16px}
   .osay img{width:44px; height:44px}
   .osay p{font-size:18px; padding:7px 11px 8px}
   .chess-osay-top{display:block}
@@ -217,13 +217,13 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
   .cside .lvl-seg .gbtn{min-height:42px; font-size:14.5px}
   .board{border-width:6px; width:100%; max-width:380px; margin:0 auto}
   .sq .co{font-size:8.5px}
-  .wheelbox{max-width:248px; margin:0 auto}
+  .wheelbox{max-width:248px; margin:16px auto 0}
   .bets{grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
   .bets button{min-height:44px; font-size:16px; white-space:normal; line-height:1.12}
   .bets button.z{grid-column:1 / -1; min-height:40px}
-  .bets .num{grid-column:1 / -1; min-height:46px; padding:6px 10px}
-  .bets .num .num-step{width:38px; height:38px; font-size:18px}
-  .bets .num input{width:64px; height:38px; font-size:16px}
+  .bets .num{grid-column:1 / -1; min-height:48px; padding:6px 10px}
+  .bets .num .num-step{width:44px; height:44px; font-size:18px}
+  .bets .num input{width:64px; height:44px; font-size:16px}
   .chipsel{justify-content:center; gap:10px}
   .chipsel button{width:48px; height:48px; font-size:13px}
 }

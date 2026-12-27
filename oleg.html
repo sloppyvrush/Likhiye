@@ -90,8 +90,12 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 .egg.is-lit{filter:brightness(1.22) drop-shadow(0 0 8px rgba(241,216,142,.42))}
 .deckbar{position:relative; z-index:2; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px 22px; padding:10px max(16px, env(safe-area-inset-left)) 11px;
   background:linear-gradient(#13211e,#0a1210); border-top:1px solid #5d4a22; border-bottom:1px solid #5d4a22; box-shadow:inset 0 1px 0 rgba(241,216,142,.18), 0 10px 22px rgba(0,0,0,.45)}
+.kt-arrow,.db-btns button,.oalb-nav,.nc-x{padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1}
+.kt-arrow svg,.db-btns button svg,.oalb-nav svg,.nc-x svg{display:block; flex:none; pointer-events:none}
+.db-btns button svg{width:18px; height:18px}
+.db-btns .db-pp svg{width:20px; height:20px}
 .db-btns{display:flex; gap:6px; align-items:center}
-.db-btns button{width:42px; height:42px; display:grid; place-items:center; border:1px solid #8a6a2c; border-radius:50%; background:radial-gradient(circle at 40% 35%, #3a2a14, #140d07); color:var(--brass-hi); font:20px/1 var(--serif); cursor:pointer}
+.db-btns button{width:42px; height:42px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; border:1px solid #8a6a2c; border-radius:50%; background:radial-gradient(circle at 40% 35%, #3a2a14, #140d07); color:var(--brass-hi); font:20px/1 var(--serif); cursor:pointer}
 .db-btns .db-pp{width:54px; height:54px; font-size:20px; border-width:2px; box-shadow:0 0 0 3px rgba(201,162,76,.18)}
 .deckbar.playing .db-pp{box-shadow:0 0 0 3px rgba(241,216,142,.4), 0 0 18px rgba(241,216,142,.35)}
 .db-btns button:hover{background:radial-gradient(circle at 40% 35%, #4a3618, #1c120a)}
@@ -470,7 +474,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   filter:drop-shadow(0 0 1px rgba(241,216,142,.22))}
 .oalb-cap{margin-top:1.5cqw; max-width:98%; font:600 clamp(11.5px, 3.35cqw, 17px)/1.06 var(--hand); color:#f0ece2; text-align:center}
 .oalb-pn{position:absolute; left:0; right:0; bottom:2.4cqw; text-align:center; font:max(10px, 2.6cqw)/1 var(--mono); color:#9c998e; letter-spacing:.08em}
-.oalb-nav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1.5px solid #c9a24c; background:rgba(14,24,20,.92); color:var(--brass-hi); font:700 28px/1 var(--serif); display:grid; place-items:center; cursor:pointer; z-index:8; box-shadow:0 8px 18px rgba(0,0,0,.55)}
+.oalb-nav{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; padding:0; border-radius:50%; border:1.5px solid #c9a24c; background:rgba(14,24,20,.92); color:var(--brass-hi); display:inline-flex; align-items:center; justify-content:center; line-height:1; cursor:pointer; z-index:8; box-shadow:0 8px 18px rgba(0,0,0,.55)}
 .oalb-nav:hover:not(:disabled){background:#213a31}
 .oalb-nav:disabled{opacity:.25; cursor:default}
 .oalb-nav.p{left:-56px}
@@ -489,7 +493,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .alb-zoom{position:relative; max-width:min(760px, 94vw); background:#f4ecda; padding:14px 14px 18px; border-radius:4px; box-shadow:0 28px 70px rgba(0,0,0,.85); color:#1e1710; text-align:center}
 .alb-zoom img{position:relative; z-index:1; max-height:74svh; max-width:100%; width:auto; margin:0 auto; display:block; filter:sepia(.12) contrast(1.03)}
 .alb-zoom p{margin:10px 0 0; font:600 22px/1.15 var(--hand); color:#1f2f6b}
-.alb-zoom .nc-x{position:absolute; right:-14px; top:-14px; z-index:5; width:36px; height:36px; border-radius:50%; border:1.5px solid #c9a24c; background:#0d1714; color:var(--brass-hi); font:22px/1 var(--serif); cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.alb-zoom .nc-x{position:absolute; right:-14px; top:-14px; z-index:5; width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; border-radius:50%; border:1.5px solid #c9a24c; background:#0d1714; color:var(--brass-hi); font:22px/1 var(--serif); cursor:pointer; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.5)}
 
 /* личный архив: секретер из красного дерева + общая полоса навигации подразделов */
 .arch-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:0 0 20px}
@@ -707,7 +711,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 .ach-card{grid-template-columns:1fr!important; width:min(760px, 100%); padding:20px 26px!important; gap:10px!important}
 .ach-card h3{margin-bottom:2px!important}
 .ach-card .nc-role{margin-bottom:4px!important}
-.npc-card .nc-x{position:absolute; right:12px; top:10px; width:36px; height:36px; display:grid; place-items:center; border:1px solid rgba(201,162,76,.5); background:#0d1714; color:var(--brass-hi); font:24px/1 var(--serif); cursor:pointer; z-index:6}
+.npc-card .nc-x{position:absolute; right:12px; top:10px; width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; border:1px solid rgba(201,162,76,.5); background:#0d1714; color:var(--brass-hi); font:24px/1 var(--serif); cursor:pointer; z-index:6}
 .npc-card .nc-x:hover{border-color:var(--brass-hi); background:#1d332c}
 
 .zcard-wrap{perspective:1400px; width:100%; max-width:288px; margin:0 auto}
@@ -897,7 +901,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 /* либретто / полный текст старта */
 .st-modal{position:relative; width:min(820px, 100%); max-height:calc(100svh - 36px); display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:linear-gradient(170deg,#14251f,#0a1310); border:1.5px solid #c9a24c; box-shadow:inset 0 0 0 4px #0a1310, inset 0 0 0 5px rgba(241,216,142,.28), 0 28px 60px rgba(0,0,0,.8); color:var(--cream)}
-.st-modal .nc-x{position:absolute; right:12px; top:12px; width:36px; height:36px; display:grid; place-items:center; border:1px solid rgba(201,162,76,.55); background:#0d1714; color:var(--brass-hi); font:24px/1 var(--serif); cursor:pointer; z-index:4}
+.st-modal .nc-x{position:absolute; right:12px; top:12px; width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; border:1px solid rgba(201,162,76,.55); background:#0d1714; color:var(--brass-hi); font:24px/1 var(--serif); cursor:pointer; z-index:4}
 .st-modal .nc-x:hover{border-color:var(--brass-hi); background:#1d332c}
 .st-head{padding:20px 54px 14px 24px; border-bottom:1px solid rgba(201,162,76,.36)}
 .st-head small{font:11.5px/1.2 var(--mono); letter-spacing:.12em; color:#d2b670; text-transform:uppercase}
@@ -1216,6 +1220,97 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 @media (max-height:520px) and (orientation:landscape){
   .scene{--sceneH:clamp(280px, calc(var(--vh1, 1svh) * 100 - 58px), 420px); min-width:0; height:var(--sceneH); width:calc(var(--sceneH) * 16 / 9); aspect-ratio:auto}
 }
+
+/* картотека: 20 кадров из закрытой папки */
+.kt-filters{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px}
+.kt-fbtn{min-height:40px; display:inline-flex; align-items:center; gap:7px; padding:6px 14px; border:1px solid rgba(201,162,76,.46); border-radius:2px; background:linear-gradient(180deg,#162621,#0d1714); color:#d9c9a0; font:400 15.5px/1 var(--deco); letter-spacing:.05em; cursor:pointer; transition:border-color .16s, background .16s, color .16s}
+.kt-fbtn small{font:12px/1 var(--mono); color:#9c9070}
+.kt-fbtn:hover{border-color:var(--brass-hi); color:var(--cream)}
+.kt-fbtn[aria-pressed="true"]{border-color:var(--brass-hi); background:linear-gradient(180deg,#254238,#14251f); color:var(--brass-hi); box-shadow:inset 0 -2px 0 var(--brass)}
+.kt-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px}
+.kt-card{display:flex; flex-direction:column; margin:0; padding:0; border:1px solid rgba(201,162,76,.38); border-radius:4px; overflow:hidden; text-align:left; cursor:pointer; color:var(--cream);
+  background:linear-gradient(170deg,#162722,#0d1714); box-shadow:0 12px 26px rgba(0,0,0,.48); transition:border-color .2s, transform .22s ease, box-shadow .22s ease}
+.kt-card:hover,.kt-card:focus-visible{border-color:var(--brass-hi); transform:translateY(-3px); box-shadow:0 18px 34px rgba(0,0,0,.6)}
+.kt-ph{position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:#09110e; border-bottom:1px solid rgba(201,162,76,.28)}
+.kt-ph img{width:100%; height:100%; object-fit:cover; object-position:50% 24%; display:block; transition:transform .38s ease}
+.kt-card:hover .kt-ph img{transform:scale(1.03)}
+.kt-num{position:absolute; left:8px; top:8px; padding:3px 7px; border-radius:2px; background:rgba(8,16,14,.84); border:1px solid rgba(241,216,142,.48); font:700 10.5px/1 var(--mono); letter-spacing:.08em; color:#f6e29c}
+.kt-body{display:grid; gap:4px; padding:12px 14px 14px; flex:1; align-content:start}
+.kt-place{font:10.5px/1.25 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#b9a473}
+.kt-title{font:400 20px/1.12 var(--deco); letter-spacing:.04em; color:var(--brass-hi)}
+.kt-cap{font:italic 600 15.5px/1.34 var(--serif); color:#e4dac0}
+.kt-modal{position:relative; width:min(980px, 100%); max-height:calc(var(--vh1, 1svh) * 100 - 24px); display:grid; grid-template-rows:minmax(0,1fr) auto; background:linear-gradient(170deg,#14251f,#0a1310); border:1.5px solid #c9a24c; border-radius:4px; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.85); color:var(--cream)}
+.kt-modal .nc-x{position:absolute; right:10px; top:10px; z-index:6; width:42px; height:42px; padding:0; display:inline-flex; align-items:center; justify-content:center; line-height:1; border-radius:50%; border:1.5px solid #c9a24c; background:rgba(10,18,15,.92); color:var(--brass-hi); cursor:pointer}
+.kt-modal .nc-x:hover{background:#213a31}
+.kt-stage{position:relative; display:flex; align-items:center; justify-content:center; min-height:220px; background:#060c0a; overflow:hidden; touch-action:pan-y}
+.kt-stage img{max-width:100%; max-height:calc(var(--vh1, 1svh) * 72); width:auto; height:auto; display:block; object-fit:contain}
+.kt-arrow{position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; padding:0; border-radius:50%; border:1px solid rgba(241,216,142,.65); background:rgba(8,16,14,.82); color:var(--brass-hi); display:inline-flex; align-items:center; justify-content:center; line-height:1; cursor:pointer; z-index:4}
+.kt-arrow:hover{background:#213a31}
+.kt-arrow.p{left:12px}
+.kt-arrow.n{right:12px}
+.kt-meta{padding:14px 18px 16px; border-top:1px solid rgba(201,162,76,.34); display:grid; gap:6px}
+.kt-meta-top{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font:11.5px/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#c9b47f}
+.kt-meta h3{margin:0; font:400 clamp(22px,2.8vw,28px)/1.12 var(--deco); color:#f6e29c}
+.kt-meta p{margin:0; font:italic 600 17px/1.38 var(--serif); color:#ebe1c6}
+.kt-mnav{display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px}
+.kt-mnav button{min-height:44px; border:1px solid rgba(201,162,76,.65); background:#0f1d18; color:#f6e29c; font:400 16px/1 var(--deco); letter-spacing:.05em; cursor:pointer}
+.alb-zoom.is-paper{background:#f3ead2; color:#1f2f6b; max-width:min(460px, calc(100vw - 24px)); padding:20px 18px 22px}
+.alb-zoom.is-paper svg{width:100%; height:auto; display:block}
+.alb-zoom.is-paper .az-rec{padding:18px 16px 20px; background:#ece7da; color:#22357a; border:1px dashed rgba(90,80,60,.45); font:700 26px/1.18 var(--hand); text-align:left}
+.alb-zoom.is-paper .az-rec small{display:block; margin-bottom:10px; font:700 11px/1.2 var(--mono); letter-spacing:.1em; color:#7a6f5a}
+@media (max-width:760px){
+  .kt-filters{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .kt-fbtn{width:100%; justify-content:center; text-align:center; padding:7px 8px; font-size:14px; min-height:42px; white-space:normal}
+  .kt-fbtn[data-cat="all"]{grid-column:1 / -1}
+  .kt-grid{grid-template-columns:1fr; gap:14px}
+  .kt-arrow{display:none}
+  .kt-mnav{display:grid}
+  .kt-meta{padding:12px 14px 14px}
+  .kt-stage img{max-height:calc(var(--vh1, 1svh) * 56)}
+}
+
+
+/* финальные правки для iPhone и Android: ← На главную, тач-таргеты, линии писем, контраст и скорость */
+@media (hover:none), (pointer:coarse){
+  .mote,.ship,.ripple,.smoke path,#sloppySvg .sloppy-breath{animation:none!important}
+  #snowBack{display:none!important}
+  .npc-ov{backdrop-filter:none!important; -webkit-backdrop-filter:none!important; background:rgba(4,9,8,.92)!important}
+  .so-stage,.ti-art,.sec-obj:hover .so-stage{filter:none!important}
+  .kt-card:hover,.kt-card:focus-visible{transform:none}
+  .tagsw,.achsw,.bar .sw,.nav-tg,.kt-fbtn{position:relative}
+}
+@media (max-width:760px){
+  .bar{gap:6px; padding:0 max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left))}
+  .nav-tg{flex:1 1 auto; min-width:0; max-width:none; min-height:40px; padding:0 9px; font-size:15px; gap:6px}
+  .bar .sw{min-height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0 9px; font-size:12px; letter-spacing:.03em; line-height:1; white-space:nowrap}
+  #langSw{min-width:40px; padding:0 7px}
+  .tagsw,.achsw{height:36px; min-height:36px; padding:0 10px 0 8px; font-size:11.5px}
+  .db-btns button{width:42px; height:42px}
+  .db-btns .db-pp{width:46px; height:46px}
+  .lsheet.oleg{padding:18px 28px 22px 14px}
+  .lsheet.oleg::before{right:15px}
+  .lsheet .lhead{gap:8px}
+  .lsheet .date{font-size:19px}
+  .gm-pill{min-width:40px; min-height:40px}
+  .gm-step button,.gala-mfoot button{min-height:42px}
+  .gm-step button:disabled,.gala-mfoot button:disabled{opacity:1; background:rgba(20,37,31,.10); color:#6b5630; border-color:rgba(138,106,44,.36)}
+  .npc-card .nc-x,.st-modal .nc-x,.alb-zoom .nc-x{width:42px; height:42px}
+  .st-foot-nav .st-btn,#stCopyBtn{min-height:42px}
+  .suit-btn{min-height:42px}
+  .arch-pills a{min-height:42px}
+  .book .tabs button{min-height:40px; min-width:38px}
+  .sloppy-tag{min-height:38px; padding:7px 11px}
+  .ach{padding:9px 12px; gap:10px}
+  .ach svg{width:36px; height:36px}
+  .ach b{font-size:17px}
+  .ach span > span{font-size:14px}
+  .baize .ti .ti-m em{display:block!important}
+}
+@media (max-width:360px){
+  .bar .sw{padding:0 7px; font-size:11.5px}
+  .nav-tg{padding:0 7px; font-size:14px}
+}
+
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
 </style>
 <script>
@@ -1913,7 +2008,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 <div class="zina" id="zina" role="status" aria-live="polite"><small></small><span></span></div>
 </div>
 <div class="deckbar" id="deckbar">
-  <div class="db-btns"><button type="button" id="prevBtn" aria-label="‹">‹</button><button type="button" class="db-pp" id="ppBtn">▶︎</button><button type="button" id="nextBtn" aria-label="›">›</button></div>
+  <div class="db-btns"><button type="button" id="prevBtn" aria-label="‹"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></button><button type="button" class="db-pp" id="ppBtn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.5 6.8l8.5 5.2-8.5 5.2V6.8z"/></svg></button><button type="button" id="nextBtn" aria-label="›"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></button></div>
   <div class="db-txt" aria-live="polite"><small id="dbLbl"></small><b id="dbWho"></b><i id="dbWhat"></i></div>
   <label class="db-vol"><span id="volLbl"></span><input type="range" class="vol-in" id="volIn" min="0" max="1" step="0.01" value="0.5"></label>
 </div>
@@ -1961,9 +2056,9 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     <h2 id="hAlbum"></h2><p class="sub" id="subAlbum"></p>
     <div class="oalb-wrap">
       <div class="oalb-book" id="oalbBook">
-        <button class="oalb-nav p" type="button" id="aSidePrev" aria-label="‹">‹</button>
+        <button class="oalb-nav p" type="button" id="aSidePrev" aria-label="‹"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></button>
         <div class="oalb-sp" id="oalbSp"></div>
-        <button class="oalb-nav n" type="button" id="aSideNext" aria-label="›">›</button>
+        <button class="oalb-nav n" type="button" id="aSideNext" aria-label="›"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg></button>
       </div>
       <div class="apager"><button type="button" id="aPrev"></button><span id="aNum"></span><button type="button" id="aNext"></button></div>
       <p class="oalb-tip" id="aTip"></p>
@@ -1971,6 +2066,14 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
   </section>
 </div></main>
 
+<main class="page" data-route="kartoteka"><div class="blocks">
+  <section class="block" id="kartotekaSec" aria-labelledby="hKt">
+    <div class="arch-bar" data-arch="kartoteka"></div>
+    <h2 id="hKt"></h2><p class="sub" id="subKt"></p>
+    <div class="kt-filters" id="ktFilters" role="group"></div>
+    <div class="kt-grid" id="ktGrid"></div>
+  </section>
+</div></main>
 <main class="page" data-route="letters"><div class="blocks">
   <section class="block" id="letters" aria-labelledby="hLet">
     <div class="arch-bar" data-arch="letters"></div>
@@ -2063,6 +2166,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 <div class="npc-ov" id="achModal" hidden></div>
 <div class="npc-ov" id="startReaderModal" hidden></div>
 <div class="npc-ov" id="albumZoomModal" hidden></div>
+<div class="npc-ov" id="ktModal" hidden></div>
 <aside class="srail is-idle" id="scrollRail" aria-hidden="true">
   <div class="srail-track"><div class="srail-fill"></div><span class="srail-fin top"></span><span class="srail-fin bot"></span></div>
   <div class="srail-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#c9a24c" stroke-width="1.2"/><circle cx="12" cy="12" r="4" fill="#c9a24c"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M19.1 4.9l-3.5 3.5M8.4 15.6l-3.5 3.5" stroke="#f6e29c" stroke-width="1.1"/></svg></div>
@@ -2071,11 +2175,17 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261226g"></script>
-<script src="oleg.games.js?v=20261226g"></script>
+<script src="oleg.data.js?v=20261227b"></script>
+<script src="oleg.games.js?v=20261227b"></script>
 <script>
 (() => {
 const LANG = document.documentElement.lang === 'en' ? 'en' : 'ru';
+const ICO_PREV = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>';
+const ICO_NEXT = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5L15 12l-5.5 5.5"/></svg>';
+const ICO_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.5 6.8l8.5 5.2-8.5 5.2V6.8z"/></svg>';
+const ICO_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="7.5" y="6.5" width="3.2" height="11" rx=".7"/><rect x="13.3" y="6.5" width="3.2" height="11" rx=".7"/></svg>';
+const ICO_X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+
 const D = window.OLEG[LANG];
 const HALL = LANG === 'en' ? 'en.html' : 'index.html';
 const $ = s => document.querySelector(s);
@@ -2092,10 +2202,10 @@ $('#backSw .long').textContent = D.nav.back; $('#backSw .short').textContent = D
 $('#langSw').textContent = D.nav.lang; $('#langSw').href = D.nav.langHref;
 $('#panHint').textContent = LANG === 'en' ? '← swipe the room sideways →' : '← комнату можно листать вбок →';
 $('#foot').innerHTML = (LANG === 'en' ? 'Likhiye · Oleg Barinov · the bot is in the works' : 'Лихие · Олег Баринов · бот в работе') + ` · <a href="${HALL}">${D.nav.back}</a>`;
-const PAGES = ['room', 'starts', 'archive', 'book'].concat(D.letters ? ['letters'] : [], ['tickets', 'dossier', 'lyudi', 'igry']);
-const ARCH_ROUTES = ['archive', 'book'].concat(D.letters ? ['letters'] : [], ['tickets']);
-const routes = ['room', 'starts', 'archive', 'dossier', 'lyudi', 'igry'];
-const SHORT = LANG === 'en' ? {room:'Room', starts:'Starts', records:'Records', archive:'Archive', book:'Book', album:'Album', letters:'Letters', tickets:'Tickets', dossier:'File', lyudi:'Circle', igry:'Games'} : {room:'Комната', starts:'Старты', records:'Пластинки', archive:'Архив', book:'Книжка', album:'Альбом', letters:'Письма', tickets:'Билеты', dossier:'Досье', lyudi:'Окружение', igry:'Игры'};
+const PAGES = ['room', 'dossier', 'starts', 'archive', 'book'].concat(D.letters ? ['letters'] : [], ['tickets', 'kartoteka', 'lyudi', 'igry']);
+const ARCH_ROUTES = ['archive', 'book'].concat(D.letters ? ['letters'] : [], ['tickets', 'kartoteka']);
+const routes = ['room', 'dossier', 'starts', 'archive', 'lyudi', 'igry'];
+const SHORT = LANG === 'en' ? {room:'Room', dossier:'File', starts:'Starts', records:'Records', archive:'Archive', book:'Book', album:'Photo File', kartoteka:'Photo File', letters:'Letters', tickets:'Tickets', lyudi:'People', igry:'Game room'} : {room:'Комната', dossier:'Досье', starts:'Старты', records:'Пластинки', archive:'Архив', book:'Книжка', album:'Картотека', kartoteka:'Картотека', letters:'Письма', tickets:'Билеты', lyudi:'Люди', igry:'Игровая'};
 $('#nav').innerHTML = routes.map(r => `<a href="#/${r === 'room' ? '' : r}" data-r="${r}"><span class="long">${D.nav[r]}</span><span class="short">${SHORT[r]}</span></a>`).join('');
 document.querySelectorAll('.back').forEach(a => a.textContent = D.nav.close);
 if (D.playlist){
@@ -2284,7 +2394,7 @@ function drawAch(){
   const STAR_IC = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.8 5.9 6.5.9-4.7 4.5 1.1 6.4L12 17l-5.7 3.1 1.1-6.4-4.7-4.5 6.5-.9z"/></svg>';
   const LOCK_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11" stroke-linecap="round"/></svg>';
   m.innerHTML = `<div class="npc-card ach-card" role="dialog" aria-modal="true" aria-labelledby="achTitle">
-    <button class="nc-x" type="button" aria-label="${esc(D.achClose)}">×</button>
+    <button class="nc-x" type="button" aria-label="${esc(D.achClose)}">${ICO_X}</button>
     <p class="nc-suit">◆ ${esc(D.title)}</p>
     <h3 id="achTitle">${esc(D.achModalH)}</h3>
     <p class="nc-role">${esc(D.achModalSub)}</p>
@@ -2309,7 +2419,7 @@ window.olegOnce = key => {
   achToast.innerHTML = `${MEDAL_SVG}<span><small>${esc(D.achToastKicker)}</small><b>${esc(a.t)}</b><span>${esc(a.x)}</span></span>`;
   achToast.classList.remove('on'); void achToast.offsetWidth; achToast.classList.add('on');
   playChime();
-  clearTimeout(achTimer); achTimer = setTimeout(() => achToast.classList.remove('on'), 6800);
+  clearTimeout(achTimer); achTimer = setTimeout(() => achToast.classList.remove('on'), innerWidth <= 760 ? 4400 : 6800);
   drawAch();
 };
 achBtn.addEventListener('click', e => {
@@ -2567,15 +2677,23 @@ function caption(el, text, openRoute){
   goBtn?.addEventListener('click', e => { e.stopPropagation(); hideCaps(); closeDrawers(); go(openRoute); });
   sceneEl.appendChild(c);
   const cw = c.offsetWidth, ch = c.offsetHeight, pad = 12, gap = 10;
-  let cx = r.left + r.width / 2 - vb.left;
-  const wb = ($('#sceneWrap') || sceneEl).getBoundingClientRect();
-  const minL = Math.max(pad, wb.left - vb.left + pad);
-  const maxL = Math.max(minL, Math.min(vb.width - cw - pad, wb.right - vb.left - cw - pad));
+  const sw = $('#sceneWrap') || sceneEl;
+  const wb0 = sw.getBoundingClientRect();
+  const objMidX = r.left + r.width / 2;
+  if (sw.scrollWidth > sw.clientWidth + 4 && (objMidX < wb0.left + 44 || objMidX > wb0.right - 44)){
+    const targetLeft = Math.max(0, Math.min(sw.scrollWidth - sw.clientWidth, (objMidX - vb.left) - sw.clientWidth / 2));
+    sw.scrollLeft = targetLeft;
+  }
+  const vb2 = sceneEl.getBoundingClientRect(), r2 = el.getBoundingClientRect(), wb = sw.getBoundingClientRect();
+  const cx = r2.left + r2.width / 2 - vb2.left;
+  const minTop = innerWidth <= 760 ? 50 : pad;
+  const minL = Math.max(pad, wb.left - vb2.left + pad);
+  const maxL = Math.max(minL, Math.min(vb2.width - cw - pad, wb.right - vb2.left - cw - pad));
   let left = Math.max(minL, Math.min(maxL, cx - cw / 2));
-  const objTop = r.top - vb.top, objBottom = r.bottom - vb.top;
+  const objTop = r2.top - vb2.top, objBottom = r2.bottom - vb2.top;
   let top = objTop - ch - gap;
-  if (top < pad) top = objBottom + gap;
-  if (top + ch > vb.height - pad) top = Math.max(pad, vb.height - ch - pad);
+  if (top < minTop) top = objBottom + gap;
+  if (top + ch > vb2.height - pad) top = Math.max(minTop, vb2.height - ch - pad);
   c.style.left = left.toFixed(1) + 'px';
   c.style.top = top.toFixed(1) + 'px';
   c.style.transformOrigin = `${Math.max(12, Math.min(cw - 12, cx - left)).toFixed(0)}px ${top < objTop ? '100%' : '0%'}`;
@@ -2713,7 +2831,7 @@ function ui(){
   const r = D.records[ti];
   $('#discLabel').setAttribute('fill', r.c2);
   $('#dbWho').textContent = r.artist; $('#dbWhat').textContent = `«${r.title}»${r.src ? '' : ' · ' + (D.noSound || '')}`;
-  $('#ppBtn').textContent = playing ? '❚❚' : '▶︎'; $('#ppBtn').setAttribute('aria-label', playing ? D.stop : D.play);
+  $('#ppBtn').innerHTML = playing ? ICO_PAUSE : ICO_PLAY; $('#ppBtn').setAttribute('aria-label', playing ? D.stop : D.play);
   $('#deckbar').classList.toggle('playing', playing);
   $('#powerLed').setAttribute('fill', playing ? '#ff4a2e' : '#3a1010');
   document.querySelectorAll('.rec').forEach(x => { const me = +x.dataset.i === ti; x.classList.toggle('on', me && playing); x.classList.toggle('cur', me); x.setAttribute('aria-pressed', me && playing); });
@@ -2774,7 +2892,8 @@ ui();
     ? {cardNote:'Oleg’s Business Card', inviteNote:'White Nights Invitation', bundleNote:'Bundle of Letters (1979–81)', pulyaNote:'Preferans Score Sheet', chipsNote:'White Nights Chips', zinaNote:'Aunt Zina’s Receipt Note'}
     : {cardNote:'Визитка Олега', inviteNote:'Приглашение в «Белые ночи»', bundleNote:'Пачка писем (1979–1981)', pulyaNote:'Преферансная пуля', chipsNote:'Фишки «Белых ночей»', zinaNote:'Записка тёти Зины'};
   const openLbl = LANG === 'en' ? 'Open →' : 'Открыть →';
-  const mSpan = (k, hasGo) => `<span class="ti-m"><b>${esc(mTitles[k] || '')}</b><small>${esc(T[k] || '')}</small>${hasGo ? `<em>${esc(openLbl)}</em>` : ''}</span>`;
+  const inspectLbl = LANG === 'en' ? 'Inspect →' : 'Осмотреть →';
+  const mSpan = (k, hasGo) => `<span class="ti-m"><b>${esc(mTitles[k] || '')}</b><small>${esc(T[k] || '')}</small><em>${esc(hasGo ? openLbl : inspectLbl)}</em></span>`;
   $('#baize').innerHTML = fan
     + `<button type="button" class="ti vcard" data-go="dossier" data-n="cardNote"><span class="ti-art"><span class="face"><b>${esc(c[0])}</b><span class="rl"></span><i>${esc(c[1])}</i><em>${esc(c[2])}</em><small>${esc(c[3])}</small><span class="vc-sheen" aria-hidden="true"></span><span class="vc-stamp" aria-hidden="true">${LANG === 'en' ? 'FILE · 96' : 'ДОСЬЕ · 96'}</span></span></span>${mSpan('cardNote', true)}</button>`
     + `<button type="button" class="ti invite" data-go="starts" data-n="inviteNote"><span class="ti-art"><span class="face"><span class="sun"></span><i>${esc(v[0])}</i><b>${esc(v[1])}</b><span class="rl"></span><em>${esc(v[2])}</em><small>${esc(v[3])}</small><span class="hand">${esc(T.inviteHand)}</span></span></span>${mSpan('inviteNote', true)}</button>`
@@ -2789,9 +2908,17 @@ ui();
     const isAnimItem = b.classList.contains('chips') || b.classList.contains('vcard');
     const isMob = matchMedia('(max-width:760px)').matches;
     if (isMob && !b.dataset.go){
-      const was = b.classList.contains('is-active');
-      document.querySelectorAll('#baize .ti').forEach(x => x.classList.remove('is-active'));
-      if (!was) b.classList.add('is-active');
+      const zm = $('#albumZoomModal');
+      if (zm){
+        const isPulya = b.classList.contains('pulya');
+        const noteTxt = T[b.dataset.n] || '';
+        const body = isPulya
+          ? pulya + `<p>${esc(noteTxt)}</p>`
+          : `<div class="az-rec"><small>${LANG === 'en' ? 'RECEIPT No. 0417' : 'КВИТАНЦИЯ № 0417'}</small>${esc(T.zina)}</div><p>${esc(noteTxt)}</p>`;
+        zm.innerHTML = `<div class="alb-zoom is-paper" role="dialog" aria-modal="true"><button class="nc-x" type="button" aria-label="${LANG === 'en' ? 'Close' : 'Закрыть'}">${ICO_X}</button>${body}</div>`;
+        zm.hidden = false; document.body.style.overflow = 'hidden';
+        zm.querySelector('.nc-x')?.focus();
+      }
       return;
     }
     if (!isMob && !(isAnimItem && !reduce())){
@@ -2822,7 +2949,7 @@ ui();
 (() => {
   const A = D.archiveUi; if (!A) return;
   $('#hArch').textContent = A.h; $('#subArch').textContent = A.sub;
-  const SEC_ROT = {book:'-2.8deg', album:'2.4deg', letters:'2.1deg', tickets:'-2.5deg'};
+  const SEC_ROT = {book:'-2.8deg', kartoteka:'2.2deg', letters:'2.1deg', tickets:'-2.5deg'};
   const SEC_SVG = {
     book: `<svg viewBox="0 0 280 210" aria-hidden="true">
       <defs>
@@ -2947,6 +3074,36 @@ ui();
       <circle cx="142" cy="94" r="12" fill="none" stroke="#e8a4a8" stroke-opacity=".45" stroke-width="1"/>
       <text x="142" y="99" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" font-weight="700" fill="#f6e29c">ВГ</text>
     </svg>`,
+    kartoteka: `<svg viewBox="0 0 280 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="skBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3c33"/><stop offset=".6" stop-color="#122721"/><stop offset="1" stop-color="#091511"/></linearGradient>
+        <linearGradient id="skGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6424"/><stop offset=".5" stop-color="#f6e29c"/><stop offset="1" stop-color="#8a6424"/></linearGradient>
+      </defs>
+      <path d="M36 92l12-46h184l12 46z" fill="#0d1b17" stroke="#c9a24c" stroke-width="1.4"/>
+      <g transform="translate(52 38) rotate(-9)">
+        <rect width="84" height="62" rx="2" fill="#f2ead6" stroke="#8a7450" stroke-width="1.2"/>
+        <rect x="6" y="6" width="72" height="40" fill="#2c3534"/>
+        <circle cx="42" cy="22" r="9" fill="#d9be8c" opacity=".55"/>
+        <path d="M22 46c4-12 36-12 40 0z" fill="#171b1c"/>
+      </g>
+      <g transform="translate(102 26) rotate(3)">
+        <rect width="88" height="66" rx="2" fill="#f6efe0" stroke="#c9a24c" stroke-width="1.2"/>
+        <rect x="6" y="6" width="76" height="44" fill="#1b2a26"/>
+        <path d="M12 46h64M26 46l10-28 8 28M52 46l8-20 8 20" stroke="#f1d88e" stroke-width="1.2" opacity=".7" fill="none"/>
+        <circle cx="62" cy="18" r="5" fill="#f6e29c" opacity=".75"/>
+      </g>
+      <g transform="translate(152 44) rotate(11)">
+        <rect width="80" height="58" rx="2" fill="#efe6cf" stroke="#8a7450" stroke-width="1.2"/>
+        <rect x="6" y="6" width="68" height="36" fill="#4f2222"/>
+        <circle cx="40" cy="24" r="10" fill="none" stroke="#f1d88e" stroke-width="1.2" opacity=".8"/>
+      </g>
+      <rect x="30" y="90" width="220" height="90" rx="4" fill="url(#skBox)" stroke="#c9a24c" stroke-width="1.8"/>
+      <rect x="38" y="98" width="204" height="74" fill="none" stroke="#f1d88e" stroke-opacity=".28" stroke-width=".9"/>
+      <rect x="74" y="114" width="132" height="42" rx="2" fill="#0b1512" stroke="url(#skGold)" stroke-width="1.6"/>
+      <text x="140" y="133" text-anchor="middle" font-family="Poiret One,Cormorant Garamond,serif" font-size="14" letter-spacing="2" fill="#f6e29c">КАРТОТЕКА</text>
+      <text x="140" y="147" text-anchor="middle" font-family="PT Mono,monospace" font-size="7" letter-spacing="1.4" fill="#d8c698">20 КАДРОВ · 1996</text>
+      <rect x="120" y="95" width="40" height="9" rx="2" fill="url(#skGold)" stroke="#4c3510" stroke-width=".8"/>
+    </svg>`,
     tickets: `<svg viewBox="0 0 280 210" aria-hidden="true">
       <defs>
         <linearGradient id="stWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4724"/><stop offset=".55" stop-color="#522c14"/><stop offset="1" stop-color="#31180a"/></linearGradient>
@@ -3025,6 +3182,77 @@ function showLetter(l){
 }
 document.querySelectorAll('#bookTabs button').forEach(b => b.addEventListener('click', () => showLetter(b.dataset.l)));
 showLetter(LANG === 'en' ? 'V' : 'В');
+
+/* ---------- картотека: 20 кадров из закрытой папки ---------- */
+(() => {
+  const K = D.kartoteka; if (!K) return;
+  const grid = $('#ktGrid'), fbar = $('#ktFilters'), modal = $('#ktModal');
+  if (!grid || !fbar || !modal) return;
+  $('#hKt').textContent = K.h; $('#subKt').textContent = K.sub;
+  let activeCat = 'all', curList = K.items, curIdx = 0, lastFocus = null;
+  function renderFilters(){
+    fbar.setAttribute('aria-label', K.h);
+    fbar.innerHTML = K.cats.map(c => {
+      const n = c.id === 'all' ? K.items.length : K.items.filter(it => it.cat === c.id).length;
+      return `<button type="button" class="kt-fbtn" data-cat="${esc(c.id)}" aria-pressed="${activeCat === c.id}"><span>${esc(c.label)}</span><small>${n}</small></button>`;
+    }).join('');
+  }
+  function renderGrid(){
+    curList = activeCat === 'all' ? K.items : K.items.filter(it => it.cat === activeCat);
+    grid.innerHTML = curList.map((it, i) => `<button type="button" class="kt-card" data-ki="${i}">
+      <span class="kt-ph"><img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy" decoding="async"><span class="kt-num">${esc(it.num)}</span></span>
+      <span class="kt-body"><span class="kt-place">${esc(it.place)}</span><span class="kt-title">${esc(it.title)}</span><span class="kt-cap">${esc(it.cap)}</span></span>
+    </button>`).join('');
+  }
+  function drawModal(){
+    const it = curList[curIdx]; if (!it) return;
+    modal.innerHTML = `<div class="kt-modal" role="dialog" aria-modal="true" aria-labelledby="ktModT">
+      <button class="nc-x" type="button" aria-label="${esc(K.close)}">${ICO_X}</button>
+      <div class="kt-stage" id="ktStage">
+        <button class="kt-arrow p" type="button" data-kd="-1" aria-label="${esc(K.prev)}">${ICO_PREV}</button>
+        <img src="${esc(it.src)}" alt="${esc(it.title)}" decoding="async">
+        <button class="kt-arrow n" type="button" data-kd="1" aria-label="${esc(K.next)}">${ICO_NEXT}</button>
+      </div>
+      <div class="kt-meta">
+        <div class="kt-meta-top"><span>${esc(it.place)}</span><span>${esc(it.num)} / ${String(curList.length).padStart(2, '0')} · ${esc(K.stamp)}</span></div>
+        <h3 id="ktModT">${esc(it.title)}</h3>
+        <p>${esc(it.cap)}</p>
+        <div class="kt-mnav"><button type="button" data-kd="-1">${esc(K.prev)}</button><button type="button" data-kd="1">${esc(K.next)}</button></div>
+      </div>
+    </div>`;
+  }
+  const stepKt = d => { curIdx = (curIdx + d + curList.length) % curList.length; drawModal(); };
+  const closeKt = () => { if (modal.hidden) return; modal.hidden = true; modal.innerHTML = ''; document.body.style.overflow = ''; lastFocus?.focus?.(); };
+  fbar.addEventListener('click', e => {
+    const b = e.target.closest('.kt-fbtn'); if (!b) return;
+    activeCat = b.dataset.cat; renderFilters(); renderGrid();
+  });
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.kt-card'); if (!b) return;
+    lastFocus = b; curIdx = +b.dataset.ki; drawModal();
+    modal.hidden = false; document.body.style.overflow = 'hidden';
+    modal.querySelector('.nc-x')?.focus();
+  });
+  let ktSwX = null;
+  modal.addEventListener('pointerdown', e => { if (e.target.closest('#ktStage')) ktSwX = e.clientX; });
+  modal.addEventListener('pointerup', e => {
+    if (ktSwX === null) return;
+    const dx = e.clientX - ktSwX; ktSwX = null;
+    if (Math.abs(dx) > 48) stepKt(dx < 0 ? 1 : -1);
+  });
+  modal.addEventListener('click', e => {
+    const kd = e.target.closest('[data-kd]'); if (kd){ stepKt(+kd.dataset.kd); return; }
+    if (e.target === modal || e.target.closest('.nc-x')) closeKt();
+  });
+  addEventListener('keydown', e => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closeKt();
+    else if (e.key === 'ArrowRight') stepKt(1);
+    else if (e.key === 'ArrowLeft') stepKt(-1);
+  });
+  addEventListener('hashchange', closeKt);
+  renderFilters(); renderGrid();
+})();
 
 /* ---------- фотоальбом: 3D-перелистывание страниц и смешанные рамки 4:3 / 3:4 ---------- */
 $('#hAlbum').textContent = D.albumH; $('#subAlbum').textContent = D.albumSub;
@@ -3122,7 +3350,7 @@ albSp.addEventListener('click', e => {
   const it = e.target.closest('.oalb-it.is-zoom'); if (!it) return;
   const src = it.dataset.zoomSrc, cap = it.dataset.zoomCap || '';
   if (!src) return;
-  albZoom.innerHTML = `<div class="alb-zoom" role="dialog" aria-modal="true" aria-label="${esc(cap)}"><button class="nc-x" type="button" aria-label="${LANG === 'en' ? 'Close' : 'Закрыть'}">×</button><img src="${esc(src)}" alt="${esc(cap)}"><p>${esc(cap)}</p></div>`;
+  albZoom.innerHTML = `<div class="alb-zoom" role="dialog" aria-modal="true" aria-label="${esc(cap)}"><button class="nc-x" type="button" aria-label="${LANG === 'en' ? 'Close' : 'Закрыть'}">${ICO_X}</button><img src="${esc(src)}" alt="${esc(cap)}"><p>${esc(cap)}</p></div>`;
   albZoom.hidden = false; document.body.style.overflow = 'hidden';
   albZoom.querySelector('.nc-x')?.focus();
 });
@@ -3191,7 +3419,7 @@ if (D.tickets){
       : `<span class="tk-badge empty">${esc(t.isFatherInk ? D.ticketsFatherLbl : D.ticketsDateOnly)}</span>`;
     const backContent = hasNote
       ? `<p class="tk-note">«${esc(t.note)}»</p>`
-      : (t.isFatherInk ? `<p class="tk-father">${esc(t.backDate)}</p>` : `<p class="tk-empty">${esc(D.ticketsNoNote)}</p>`);
+      : (t.isFatherInk ? `<p class="tk-father">${esc(t.fatherNote || t.backDate)}</p>` : `<p class="tk-empty">${esc(D.ticketsNoNote)}</p>`);
     return `<button type="button" class="tstub" data-style="${esc(t.style)}" data-tid="${esc(t.id)}" aria-pressed="false" aria-label="${esc(t.venue + ' — ' + t.title)}">
       <span class="tstub-inner">
         <span class="tstub-face tstub-front">
@@ -3243,7 +3471,7 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
   <h3>${esc(D.traitsH)}</h3><div class="traits">${D.traits.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
   <h3>${esc(D.voiceH)}</h3><p>${esc(D.voice)}</p><ul class="quotes">${D.quotes.map(q => `<li>${LANG === 'en' ? `“${esc(q)}”` : `«${esc(q)}»`}</li>`).join('')}</ul>
   <div class="lh"><div><h3>${esc(D.lovesH)}</h3><ul>${D.loves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(D.hatesH)}</h3><ul>${D.hates.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
-  <div class="dos-foot"><p>${esc(D.startsNote)}</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="dos-cta" href="#/starts">${esc(D.startsCta || (LANG === 'en' ? 'Open starts →' : 'Открыть старты →'))}</a><a class="dos-cta" href="#/lyudi">${esc(D.circleCta[1])}</a><a class="dos-cta" href="#/tickets">${esc(D.ticketsBtn)}</a></div></div>`;
+  <div class="dos-foot"><p>${esc(D.startsNote)}</p><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="dos-cta" href="#/starts">${esc(D.startsCta || (LANG === 'en' ? 'Open starts →' : 'Открыть старты →'))}</a><a class="dos-cta" href="#/lyudi">${esc(D.circleCta[1])}</a><a class="dos-cta" href="#/tickets">${esc(D.ticketsBtn)}</a><a class="dos-cta" href="#/kartoteka">${esc(D.nav.kartoteka)}</a></div></div>`;
 
 /* ---------- окружение: «Расклад Барина» (карты на зелёном сукне + 3D-переворот) ---------- */
 (() => {
@@ -3401,7 +3629,7 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
     const flipLabel = flipped ? D.circleFlipBackBtn : D.circleFlipBtn;
     const shortRole = p.cardRole || p.role;
     modal.innerHTML = `<div class="npc-card npc-zoom" style="--sc:${s.color}; --ink-c:${inkC}" role="dialog" aria-modal="true" aria-labelledby="ncTitle">
-      <button class="nc-x" type="button" aria-label="${LANG === 'en' ? 'Close' : 'Закрыть'}">×</button>
+      <button class="nc-x" type="button" aria-label="${LANG === 'en' ? 'Close' : 'Закрыть'}">${ICO_X}</button>
       <div>
         <div class="zcard-wrap">
           <div class="zcard${flipped ? ' is-flipped' : ''}" id="zcardEl" role="button" tabindex="0" aria-pressed="${flipped}" aria-label="${esc(flipLabel)}">
@@ -3593,7 +3821,7 @@ $('#dossier').innerHTML = `<div class="dos-top"><span>${esc(D.dossierMeta[0])}</
     const useEn = LANG === 'en' && !forceRu && s.enBody;
     const txt = useEn ? s.enBody : ruFull;
     rModal.innerHTML = `<div class="st-modal" role="dialog" aria-modal="true" aria-labelledby="stTitle">
-      <button class="nc-x" type="button" aria-label="${esc(UI.closeBtn)}">×</button>
+      <button class="nc-x" type="button" aria-label="${esc(UI.closeBtn)}">${ICO_X}</button>
       <div class="st-head"><small>${LANG === 'en' ? 'ACT' : 'АКТ'} ${esc(s.act)} · ${esc(s.when)} · ${esc(s.where)}</small><h3 id="stTitle">${esc(s.title)}</h3>${UI.fullNote ? `<p>${esc(UI.fullNote)}</p>` : ''}</div>
       <div class="st-body">${formatLibretto(txt)}</div>
       <div class="st-foot">
@@ -3726,7 +3954,7 @@ function route(){
   let h = location.hash.replace(/^#\/?/, ''), anchor = null, sub = '';
   [h, sub = ''] = h.split('/');
   if (h === 'records' || h === 'table'){ anchor = h; h = 'room'; }
-  if (h === 'album') h = 'archive';
+  if (h === 'album'){ h = 'kartoteka'; if (location.hash === '#/album') history.replaceState(null, '', '#/kartoteka'); }
   if (!PAGES.includes(h)) h = 'room';
   const changed = cur !== h; cur = h;
   document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('on', pg.dataset.route === h));
