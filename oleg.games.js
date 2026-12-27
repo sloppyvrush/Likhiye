@@ -140,7 +140,7 @@ button.crd.ok{box-shadow:0 0 0 3px #f1d88e, 0 3px 8px rgba(0,0,0,.45)}
 .sq.last{background-image:linear-gradient(rgba(241,216,142,.38),rgba(241,216,142,.38))}
 .sq.chk{background-image:radial-gradient(circle, rgba(220,40,30,.75), transparent 70%)}
 .sq.mv::after{content:""; position:absolute; left:37%; top:37%; width:26%; height:26%; border-radius:50%; background:rgba(20,60,30,.55); pointer-events:none}
-.sq.cap::after{content:""; position:absolute; inset:7%; border-radius:50%; border:4px solid rgba(20,60,30,.55); pointer-events:none}
+.sq.take::after{content:""; position:absolute; inset:7%; border-radius:50%; border:4px solid rgba(20,60,30,.55); pointer-events:none}
 .sq .co{position:absolute; left:3px; bottom:1px; font:10px var(--mono); opacity:.6; pointer-events:none}
 .chess-osay-top{display:none}
 .chess-ctrl{display:grid; gap:10px; margin-top:12px}
@@ -516,7 +516,7 @@ function Chess(root){
     const chk = inCheck(turn) ? kingSq(turn) : -1;
     for (let i = 0; i < 64; i++){
       const p = B[i], r = i >> 3, c = i & 7, t = targets.find(m => m.to === i), btn = sqBtns[i];
-      const cls = ['sq', (r + c) % 2 ? 'dk' : '', sel === i ? 'sel' : '', last && (last.from === i || last.to === i) ? 'last' : '', chk === i ? 'chk' : '', t ? (p || t.ep ? 'cap' : 'mv') : ''].filter(Boolean).join(' ');
+      const cls = ['sq', (r + c) % 2 ? 'dk' : '', sel === i ? 'sel' : '', last && (last.from === i || last.to === i) ? 'last' : '', chk === i ? 'chk' : '', t ? (p || t.ep ? 'take' : 'mv') : ''].filter(Boolean).join(' ');
       if (btn.className !== cls) btn.className = cls;
       btn.setAttribute('aria-label', `${'abcdefgh'[c]}${8 - r}${p ? ' ' + p : ''}`);
       const pv = p || '';
