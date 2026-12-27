@@ -1320,14 +1320,29 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 @keyframes aqSwim{0%{transform:translate(0px,0px)}45%{transform:translate(56px,-5px)}50%{transform:translate(56px,-5px) scaleX(-1)}95%{transform:translate(-6px,4px) scaleX(-1)}100%{transform:translate(0px,0px)}}
 @keyframes aqBub{0%{transform:translateY(0); opacity:0}20%{opacity:.7}85%{opacity:.5}100%{transform:translateY(-44px); opacity:0}}
 @keyframes aqWeed{0%{transform:rotate(-2.5deg)}100%{transform:rotate(2.8deg)}}
+@keyframes aqFlake{0%{transform:translate(0,0); opacity:0}12%{opacity:1}82%{opacity:.9}100%{transform:translate(var(--fx,4px),38px); opacity:0}}
+@keyframes aqFeedRise{0%{transform:translateY(0)}26%{transform:translateY(-15px)}52%{transform:translateY(-12px)}72%{transform:translateY(-16px)}100%{transform:translateY(0)}}
 #aquariumEgg .aq-fish{transform-box:fill-box; transform-origin:center; animation:aqSwim 12s ease-in-out infinite}
 #aquariumEgg .aq-bub{animation:aqBub 4.8s ease-in infinite}
 #aquariumEgg .aq-weed{transform-box:fill-box; transform-origin:bottom center; animation:aqWeed 4.6s ease-in-out infinite alternate}
+#aquariumUnit .aq-rim-glow{opacity:.55; transition:opacity .7s ease}
+.scene.off #aquariumUnit .aq-rim-glow{opacity:1}
 .scene.off #aquariumEgg .aq-glow-cone{opacity:.95}
 #aquariumEgg .aq-glow-cone{opacity:.42; transition:opacity .7s ease}
-.scene.off #aquariumEgg .aq-rim-glow{opacity:1}
-#aquariumEgg .aq-rim-glow{opacity:.55; transition:opacity .7s ease}
-@media (hover:none), (pointer:coarse){ #aquariumEgg .aq-fish,#aquariumEgg .aq-bub,#aquariumEgg .aq-weed{animation:none!important} }
+#aqCabinet .aq-door-l{transform-origin:620px 681px; transition:transform .34s cubic-bezier(.22,1,.36,1)}
+#aqCabinet .aq-door-r{transform-origin:722px 681px; transition:transform .34s cubic-bezier(.22,1,.36,1)}
+#aqCabinet.open .aq-door-l,#aqCabinet.open .aq-door-r{transform:scaleX(.16)}
+#aqCabinet .aq-food-inside{opacity:.18; transition:opacity .26s ease}
+#aqCabinet.open .aq-food-inside{opacity:1}
+#aquariumEgg .aq-flakes{opacity:0; transition:opacity .2s ease}
+#aquariumEgg.is-feeding .aq-flakes{opacity:1}
+#aquariumEgg.is-feeding .aq-flake{animation:aqFlake 2.7s ease-out var(--fd,0s) forwards}
+#aquariumEgg.is-feeding .aq-fish-feed{animation:aqFeedRise 2.8s ease-in-out forwards}
+@media (hover:none), (pointer:coarse){
+  #aquariumEgg .aq-fish,#aquariumEgg .aq-bub,#aquariumEgg .aq-weed{animation:none!important}
+  #aquariumEgg.is-feeding .aq-flake{animation:aqFlake 2.7s ease-out var(--fd,0s) forwards!important}
+  #aquariumEgg.is-feeding .aq-fish-feed{animation:aqFeedRise 2.8s ease-in-out forwards!important}
+}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important; transition:none!important} }
 </style>
 <script>
@@ -1753,64 +1768,108 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
     <g id="rugDeco"></g>
     <rect y="690" width="1600" height="30" fill="#000" opacity=".45" filter="url(#soft3)"/>
 
-    <!-- аквариум с рыбкой Гринбергом (между торшером и столиком) -->
-    <g id="aquariumEgg" class="egg" data-egg="aquarium" role="button" tabindex="0" aria-label="Аквариум с Гринбергом">
+    <!-- аквариум с рыбкой Гринбергом и шкафчиком с кормом (между торшером и столиком) -->
+    <g id="aquariumUnit">
       <ellipse cx="671" cy="716" rx="64" ry="7" fill="#000" opacity=".52" filter="url(#soft3)"/>
       <ellipse class="aq-rim-glow" cx="671" cy="614" rx="78" ry="50" fill="url(#aqAmbient)" pointer-events="none"/>
-      <!-- тумба ар-деко -->
-      <rect x="614" y="650" width="114" height="62" rx="2" fill="url(#lacq)" stroke="#3b362e" stroke-width="1.4"/>
-      <rect x="610" y="646" width="122" height="6" rx="1" fill="#1d1a16" stroke="#c9a24c" stroke-width="1.1"/>
-      <line x1="671" y1="656" x2="671" y2="708" stroke="#c9a24c" stroke-opacity=".34" stroke-width="1"/>
-      <rect x="620" y="656" width="46" height="50" fill="none" stroke="#c9a24c" stroke-opacity=".34" stroke-width=".9"/>
-      <rect x="676" y="656" width="46" height="50" fill="none" stroke="#c9a24c" stroke-opacity=".34" stroke-width=".9"/>
-      <circle cx="660" cy="681" r="2.2" fill="url(#brass)" stroke="#5c4214" stroke-width=".5"/>
-      <circle cx="682" cy="681" r="2.2" fill="url(#brass)" stroke="#5c4214" stroke-width=".5"/>
-      <rect x="614" y="710" width="114" height="5" fill="#18120c"/>
-      <!-- стеклянный аквариум -->
-      <rect x="612" y="578" width="118" height="68" fill="url(#aqWater)" stroke="#7cc2bd" stroke-opacity=".55" stroke-width="1.4"/>
-      <polygon class="aq-glow-cone" points="622,579 720,579 728,645 614,645" fill="url(#aqCone)" pointer-events="none"/>
-      <!-- грунт и речная галька -->
-      <rect x="613" y="636" width="116" height="9" fill="#0d1e20"/>
-      <g fill="#264042" opacity=".9">
-        <ellipse cx="624" cy="640" rx="7" ry="3.2"/><ellipse cx="639" cy="641" rx="8" ry="2.8"/>
-        <ellipse cx="655" cy="640" rx="6" ry="3"/><ellipse cx="672" cy="641.5" rx="9" ry="2.8"/>
-        <ellipse cx="690" cy="640" rx="7" ry="3.1"/><ellipse cx="706" cy="641" rx="8" ry="2.9"/>
-        <ellipse cx="719" cy="640" rx="6" ry="2.7"/>
-      </g>
-      <g fill="#426466" opacity=".6">
-        <ellipse cx="631" cy="643" rx="4" ry="1.8"/><ellipse cx="663" cy="643" rx="5" ry="1.7"/><ellipse cx="698" cy="643" rx="4.5" ry="1.8"/>
-      </g>
-      <!-- водоросли -->
-      <g fill="none" stroke-linecap="round">
-        <path class="aq-weed" d="M626 638c-3-10 3-18-1-29" stroke="#1e6e50" stroke-width="2.6"/>
-        <path class="aq-weed" d="M632 638c2-8-3-14 2-24" stroke="#2c8e66" stroke-width="2" style="animation-delay:-1.2s"/>
-        <path class="aq-weed" d="M708 638c3-11-3-19 2-32" stroke="#1b654a" stroke-width="2.8" style="animation-delay:-.7s"/>
-        <path class="aq-weed" d="M715 638c-2-9 3-15-1-25" stroke="#2f966c" stroke-width="1.9" style="animation-delay:-2.1s"/>
-        <path class="aq-weed" d="M645 638c-1-6 2-11 0-16" stroke="#1f7556" stroke-width="1.8" style="animation-delay:-1.6s"/>
-      </g>
-      <!-- пузырьки -->
-      <g fill="#d8fffb" fill-opacity=".55" stroke="#b8fff8" stroke-width=".4" pointer-events="none">
-        <circle class="aq-bub" cx="628" cy="630" r="1.4"/>
-        <circle class="aq-bub" cx="632" cy="628" r="1.0" style="animation-delay:-1.8s"/>
-        <circle class="aq-bub" cx="711" cy="631" r="1.3" style="animation-delay:-3.1s"/>
-      </g>
-      <!-- единственная рыбка: Гринберг -->
-      <g class="aq-fish">
-        <g transform="translate(642 608)">
-          <path d="M-8 0l-6-4.5c1.6 3 1.6 6 0 9z" fill="#f27a24" stroke="#ffe1b0" stroke-width=".4"/>
-          <path d="M-3 -3.5c2.2-2.4 5-2.6 6.8-.4z" fill="#ffad4d" opacity=".88"/>
-          <ellipse cx="0" cy="0" rx="8.6" ry="4.4" fill="#ff9836" stroke="#d4551a" stroke-width=".55"/>
-          <ellipse cx="1" cy="1.1" rx="6.2" ry="1.8" fill="#ffd27d" opacity=".52"/>
-          <circle cx="5.2" cy="-0.8" r="1.05" fill="#18120c"/>
-          <circle cx="5.5" cy="-1.1" r=".38" fill="#fff"/>
+      <!-- шкафчик ар-деко под аквариумом: корм для Гринберга -->
+      <g id="aqCabinet" class="egg aq-cabinet" data-egg="fishfood" role="button" tabindex="0" aria-expanded="false" aria-label="Шкафчик под аквариумом">
+        <rect x="610" y="646" width="122" height="70" fill="transparent"/>
+        <rect x="614" y="650" width="114" height="62" rx="2" fill="url(#lacq)" stroke="#3b362e" stroke-width="1.4"/>
+        <rect x="610" y="646" width="122" height="6" rx="1" fill="#1d1a16" stroke="#c9a24c" stroke-width="1.1"/>
+        <!-- внутренняя полость с полкой, баночкой корма и бутылочкой -->
+        <rect x="620" y="656" width="102" height="50" fill="#090705" stroke="#2c2419" stroke-width=".8"/>
+        <rect x="621" y="685" width="100" height="2.6" fill="#3b2414"/>
+        <g class="aq-food-inside" pointer-events="none">
+          <!-- жёлтая импортная баночка корма с красной крышкой -->
+          <rect x="635" y="664" width="17" height="21" rx="2" fill="#e6b635" stroke="#6e4b10" stroke-width=".65"/>
+          <rect x="634" y="660" width="19" height="4.6" rx="1" fill="#b82921" stroke="#5a120e" stroke-width=".5"/>
+          <rect x="636" y="670" width="15" height="8" fill="#1c5c42"/>
+          <ellipse cx="643.5" cy="674" rx="3.2" ry="1.6" fill="#ff9836"/>
+          <!-- маленькая латунная ложечка -->
+          <path d="M658 684l7-10" stroke="#e0bf6a" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="665.5" cy="673.5" r="2.1" fill="#e0bf6a"/>
+          <!-- синий флакон кондиционера для воды -->
+          <rect x="688" y="667" width="12" height="18" rx="1.8" fill="#255d78" stroke="#12303e" stroke-width=".6"/>
+          <rect x="690" y="664" width="8" height="3.2" rx=".6" fill="#efe9da"/>
+          <rect x="689.5" y="673" width="9" height="6" fill="#dbeff5" opacity=".75"/>
+          <!-- нижняя полка: запасной свёрток салфеток -->
+          <rect x="640" y="694" width="28" height="8" rx="1.5" fill="#dcd2bc" opacity=".82"/>
+          <rect x="674" y="692" width="22" height="10" rx="1.5" fill="#2b453c" opacity=".85"/>
         </g>
+        <!-- распашные лакированные дверцы -->
+        <g class="aq-door aq-door-l">
+          <rect x="620" y="656" width="50.5" height="50" fill="url(#lacq)" stroke="#c9a24c" stroke-opacity=".38" stroke-width=".9"/>
+          <rect x="624" y="660" width="42.5" height="42" fill="none" stroke="#c9a24c" stroke-opacity=".22" stroke-width=".7"/>
+          <circle cx="661" cy="681" r="2.2" fill="url(#brass)" stroke="#5c4214" stroke-width=".5"/>
+        </g>
+        <g class="aq-door aq-door-r">
+          <rect x="671.5" y="656" width="50.5" height="50" fill="url(#lacq)" stroke="#c9a24c" stroke-opacity=".38" stroke-width=".9"/>
+          <rect x="675.5" y="660" width="42.5" height="42" fill="none" stroke="#c9a24c" stroke-opacity=".22" stroke-width=".7"/>
+          <circle cx="681" cy="681" r="2.2" fill="url(#brass)" stroke="#5c4214" stroke-width=".5"/>
+        </g>
+        <rect x="614" y="710" width="114" height="5" fill="#18120c"/>
       </g>
-      <!-- блик стекла и латунная крышка со светильником -->
-      <polygon points="616,579 634,579 620,645 613,645" fill="#ffffff" opacity=".065" pointer-events="none"/>
-      <polygon points="642,579 648,579 633,645 628,645" fill="#ffffff" opacity=".04" pointer-events="none"/>
-      <rect x="612" y="578" width="118" height="68" fill="none" stroke="#c9a24c" stroke-opacity=".5" stroke-width="1"/>
-      <rect x="609" y="571" width="124" height="8" rx="1.5" fill="url(#brassH)" stroke="#5c4214" stroke-width=".9"/>
-      <rect x="620" y="577" width="102" height="2.4" rx="1" fill="#c7fff7" opacity=".88"/>
+      <!-- стеклянный аквариум с Гринбергом -->
+      <g id="aquariumEgg" class="egg" data-egg="aquarium" role="button" tabindex="0" aria-label="Аквариум с Гринбергом">
+        <rect x="609" y="571" width="124" height="75" fill="transparent"/>
+        <rect x="612" y="578" width="118" height="68" fill="url(#aqWater)" stroke="#7cc2bd" stroke-opacity=".55" stroke-width="1.4"/>
+        <polygon class="aq-glow-cone" points="622,579 720,579 728,645 614,645" fill="url(#aqCone)" pointer-events="none"/>
+        <!-- грунт и речная галька -->
+        <rect x="613" y="636" width="116" height="9" fill="#0d1e20"/>
+        <g fill="#264042" opacity=".9">
+          <ellipse cx="624" cy="640" rx="7" ry="3.2"/><ellipse cx="639" cy="641" rx="8" ry="2.8"/>
+          <ellipse cx="655" cy="640" rx="6" ry="3"/><ellipse cx="672" cy="641.5" rx="9" ry="2.8"/>
+          <ellipse cx="690" cy="640" rx="7" ry="3.1"/><ellipse cx="706" cy="641" rx="8" ry="2.9"/>
+          <ellipse cx="719" cy="640" rx="6" ry="2.7"/>
+        </g>
+        <g fill="#426466" opacity=".6">
+          <ellipse cx="631" cy="643" rx="4" ry="1.8"/><ellipse cx="663" cy="643" rx="5" ry="1.7"/><ellipse cx="698" cy="643" rx="4.5" ry="1.8"/>
+        </g>
+        <!-- водоросли -->
+        <g fill="none" stroke-linecap="round">
+          <path class="aq-weed" d="M626 638c-3-10 3-18-1-29" stroke="#1e6e50" stroke-width="2.6"/>
+          <path class="aq-weed" d="M632 638c2-8-3-14 2-24" stroke="#2c8e66" stroke-width="2" style="animation-delay:-1.2s"/>
+          <path class="aq-weed" d="M708 638c3-11-3-19 2-32" stroke="#1b654a" stroke-width="2.8" style="animation-delay:-.7s"/>
+          <path class="aq-weed" d="M715 638c-2-9 3-15-1-25" stroke="#2f966c" stroke-width="1.9" style="animation-delay:-2.1s"/>
+          <path class="aq-weed" d="M645 638c-1-6 2-11 0-16" stroke="#1f7556" stroke-width="1.8" style="animation-delay:-1.6s"/>
+        </g>
+        <!-- пузырьки -->
+        <g fill="#d8fffb" fill-opacity=".55" stroke="#b8fff8" stroke-width=".4" pointer-events="none">
+          <circle class="aq-bub" cx="628" cy="630" r="1.4"/>
+          <circle class="aq-bub" cx="632" cy="628" r="1.0" style="animation-delay:-1.8s"/>
+          <circle class="aq-bub" cx="711" cy="631" r="1.3" style="animation-delay:-3.1s"/>
+        </g>
+        <!-- единственная рыбка: Гринберг -->
+        <g class="aq-fish-feed">
+          <g class="aq-fish">
+            <g transform="translate(642 608)">
+              <path d="M-8 0l-6-4.5c1.6 3 1.6 6 0 9z" fill="#f27a24" stroke="#ffe1b0" stroke-width=".4"/>
+              <path d="M-3 -3.5c2.2-2.4 5-2.6 6.8-.4z" fill="#ffad4d" opacity=".88"/>
+              <ellipse cx="0" cy="0" rx="8.6" ry="4.4" fill="#ff9836" stroke="#d4551a" stroke-width=".55"/>
+              <ellipse cx="1" cy="1.1" rx="6.2" ry="1.8" fill="#ffd27d" opacity=".52"/>
+              <circle cx="5.2" cy="-0.8" r="1.05" fill="#18120c"/>
+              <circle cx="5.5" cy="-1.1" r=".38" fill="#fff"/>
+            </g>
+          </g>
+        </g>
+        <!-- хлопья корма (падают при кормлении) -->
+        <g class="aq-flakes" pointer-events="none">
+          <ellipse class="aq-flake" cx="652" cy="583" rx="2.1" ry="1.1" fill="#f6c453" style="--fd:0s; --fx:4px"/>
+          <ellipse class="aq-flake" cx="659" cy="583" rx="1.8" ry=".9" fill="#ff9f43" style="--fd:.16s; --fx:-3px"/>
+          <ellipse class="aq-flake" cx="666" cy="583" rx="2.2" ry="1.0" fill="#ffd86b" style="--fd:.08s; --fx:6px"/>
+          <ellipse class="aq-flake" cx="672" cy="583" rx="1.7" ry=".9" fill="#e67e22" style="--fd:.24s; --fx:-5px"/>
+          <ellipse class="aq-flake" cx="679" cy="583" rx="2.0" ry="1.1" fill="#f6c453" style="--fd:.12s; --fx:3px"/>
+          <ellipse class="aq-flake" cx="684" cy="583" rx="1.8" ry=".9" fill="#ffad4d" style="--fd:.28s; --fx:-4px"/>
+          <ellipse class="aq-flake" cx="690" cy="583" rx="1.6" ry=".8" fill="#ffe18c" style="--fd:.2s; --fx:2px"/>
+        </g>
+        <!-- блик стекла и латунная крышка со светильником -->
+        <polygon points="616,579 634,579 620,645 613,645" fill="#ffffff" opacity=".065" pointer-events="none"/>
+        <polygon points="642,579 648,579 633,645 628,645" fill="#ffffff" opacity=".04" pointer-events="none"/>
+        <rect x="612" y="578" width="118" height="68" fill="none" stroke="#c9a24c" stroke-opacity=".5" stroke-width="1"/>
+        <rect x="609" y="571" width="124" height="8" rx="1.5" fill="url(#brassH)" stroke="#5c4214" stroke-width=".9"/>
+        <rect x="620" y="577" width="102" height="2.4" rx="1" fill="#c7fff7" opacity=".88"/>
+      </g>
     </g>
 
     <!-- торшер: выключается отдельно -->
@@ -2258,7 +2317,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 
 <footer><span id="foot"></span></footer>
 
-<script src="oleg.data.js?v=20261227d"></script>
+<script src="oleg.data.js?v=20261227e"></script>
 <script src="oleg.games.js?v=20261227b"></script>
 <script>
 (() => {
@@ -2528,6 +2587,8 @@ drawAch();
   $('#lampSconce').setAttribute('aria-label', D.lampSconceLbl);
   $('#treeBody').setAttribute('aria-label', D.treeLbl);
   $('#medDrawer').setAttribute('aria-label', D.medDrawerLbl);
+  $('#aqCabinet')?.setAttribute('aria-label', D.aqCabinetLbl);
+  $('#aquariumEgg')?.setAttribute('aria-label', LANG === 'en' ? 'Grinberg’s aquarium' : 'Аквариум с Гринбергом');
   function syncLights(){
     const offLamps = (!st.floor ? 1 : 0) + (!st.green ? 1 : 0) + (!st.sconce ? 1 : 0);
     scene.classList.toggle('no-floor', !st.floor);
@@ -2766,25 +2827,32 @@ function sleeveArt(parent, i, x, y, s){
 /* ---------- подписи к мелочам ---------- */
 const sceneEl = $('#scene');
 function closeDrawers(exceptEl){
-  sceneEl.querySelectorAll('.ticket-drawer, .drawer, .med-drawer').forEach(d => {
+  sceneEl.querySelectorAll('.ticket-drawer, .drawer, .med-drawer, .aq-cabinet').forEach(d => {
     if (d !== exceptEl){ d.classList.remove('open'); d.setAttribute('aria-expanded', 'false'); }
   });
 }
-function hideCaps(){
+function hideCaps(now){
   sceneEl.classList.remove('has-cap');
-  sceneEl.querySelectorAll('.cap').forEach(c => { c.classList.remove('show'); setTimeout(() => c.remove(), 220); });
+  sceneEl.querySelectorAll('.cap').forEach(c => {
+    c.classList.remove('show');
+    if (now) c.remove();
+    else setTimeout(() => c.remove(), 220);
+  });
 }
-function caption(el, text, openRoute){
-  hideCaps();
-  const vb = sceneEl.getBoundingClientRect(), r = el.getBoundingClientRect();
+function caption(el, text, openRoute, customAct, anchorEl){
+  hideCaps(true);
+  const posEl = anchorEl || el;
+  const vb = sceneEl.getBoundingClientRect(), r = posEl.getBoundingClientRect();
   const rawLabel = (el.getAttribute('aria-label') || '').split(':')[0].trim();
-  const c = document.createElement('div'); c.className = 'cap' + (openRoute ? ' has-cta' : ''); c.setAttribute('role', 'status');
-  const ctaLbl = openRoute ? ((D.roomMore && (D.roomMore[openRoute] || D.roomMore.default)) || (LANG === 'en' ? 'View details →' : 'Посмотреть подробнее →')) : '';
+  const hasCta = Boolean(openRoute || customAct);
+  const c = document.createElement('div'); c.className = 'cap' + (hasCta ? ' has-cta' : ''); c.setAttribute('role', 'status');
+  const ctaLbl = customAct ? customAct.label : (openRoute ? ((D.roomMore && (D.roomMore[openRoute] || D.roomMore.default)) || (LANG === 'en' ? 'View details →' : 'Посмотреть подробнее →')) : '');
   c.innerHTML = (rawLabel ? `<b class="cap-h">${esc(rawLabel)}</b>` : '')
     + `<span class="cap-t">${esc(text)}</span>`
-    + (openRoute ? `<button type="button" class="cap-go" data-go="${esc(openRoute)}">${esc(ctaLbl)}</button>` : '');
+    + (hasCta ? `<button type="button" class="cap-go"${openRoute ? ` data-go="${esc(openRoute)}"` : ''}>${esc(ctaLbl)}</button>` : '');
   const goBtn = c.querySelector('.cap-go');
-  goBtn?.addEventListener('click', e => { e.stopPropagation(); hideCaps(); closeDrawers(); go(openRoute); });
+  if (customAct) goBtn?.addEventListener('click', e => { e.stopPropagation(); customAct.onClick(); });
+  else if (openRoute) goBtn?.addEventListener('click', e => { e.stopPropagation(); hideCaps(); closeDrawers(); go(openRoute); });
   sceneEl.appendChild(c);
   const cw = c.offsetWidth, ch = c.offsetHeight, pad = 12, gap = 10;
   const sw = $('#sceneWrap') || sceneEl;
@@ -2794,7 +2862,7 @@ function caption(el, text, openRoute){
     const targetLeft = Math.max(0, Math.min(sw.scrollWidth - sw.clientWidth, (objMidX - vb.left) - sw.clientWidth / 2));
     sw.scrollLeft = targetLeft;
   }
-  const vb2 = sceneEl.getBoundingClientRect(), r2 = el.getBoundingClientRect(), wb = sw.getBoundingClientRect();
+  const vb2 = sceneEl.getBoundingClientRect(), r2 = posEl.getBoundingClientRect(), wb = sw.getBoundingClientRect();
   const cx = r2.left + r2.width / 2 - vb2.left;
   const minTop = innerWidth <= 760 ? 50 : pad;
   const minL = Math.max(pad, wb.left - vb2.left + pad);
@@ -2809,7 +2877,36 @@ function caption(el, text, openRoute){
   c.style.transformOrigin = `${Math.max(12, Math.min(cw - 12, cx - left)).toFixed(0)}px ${top < objTop ? '100%' : '0%'}`;
   sceneEl.classList.add('has-cap');
   requestAnimationFrame(() => c.classList.add('show'));
-  clearTimeout(caption.t); caption.t = setTimeout(hideCaps, openRoute ? 9500 : 5200);
+  clearTimeout(caption.t); caption.t = setTimeout(hideCaps, hasCta ? 9500 : 5200);
+}
+let feedTimer = 0, feedAudioCtx = null;
+function playFeedSplash(){
+  try {
+    const ctx = feedAudioCtx = feedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(0.07, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520, t);
+    osc.frequency.exponentialRampToValueAtTime(780, t + 0.055);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.15);
+  } catch (e) {}
+}
+function feedGrinberg(){
+  const aq = $('#aquariumEgg'); if (!aq) return;
+  playFeedSplash();
+  aq.classList.remove('is-feeding');
+  void aq.offsetWidth;
+  aq.classList.add('is-feeding');
+  clearTimeout(feedTimer);
+  feedTimer = setTimeout(() => aq.classList.remove('is-feeding'), 3100);
+  caption(aq, D.eggs.fishfed);
+  window.olegOnce('grinberg_fed');
 }
 document.addEventListener('click', e => { if (!e.target.closest('.egg') && !e.target.closest('.cap') && !e.target.closest('#sloppySvg') && !e.target.closest('#sloppyPeek') && !e.target.closest('.sloppy-pop')){ hideCaps(); closeDrawers(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape'){ hideCaps(); closeDrawers(); } });
@@ -2819,6 +2916,20 @@ document.querySelectorAll('#room .egg').forEach(el => {
     e.stopPropagation();
     const k = el.dataset.egg;
     if (k === 'turntable'){ toggle(); return; }
+    if (k === 'fishfood'){
+      if (el.classList.contains('open')){ feedGrinberg(); return; }
+      closeDrawers(el);
+      el.classList.add('open');
+      el.setAttribute('aria-expanded', 'true');
+      caption(el, D.eggs.fishfood, '', {label: D.feedFishBtn, onClick: () => feedGrinberg()}, $('#aquariumUnit'));
+      return;
+    }
+    if (k === 'aquarium'){
+      if ($('#aqCabinet')?.classList.contains('open')){ feedGrinberg(); return; }
+      closeDrawers();
+      caption(el, D.eggs.aquarium);
+      return;
+    }
     if (k === 'medkit'){
       closeDrawers(el);
       const open = el.classList.toggle('open');
