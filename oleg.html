@@ -143,13 +143,13 @@ svg [data-lamp]:focus-visible, #wallSwitch:focus-visible, #sloppyPeek:focus-visi
 .scene.dim-1 .win-night-dim{opacity:.12}
 .scene.dim-2 #dark{opacity:.64}
 .scene.dim-2 .win-night-dim{opacity:.22}
-.scene.dim-2 .night-fx{opacity:.38}
+.scene.dim-2 .night-fx{opacity:.18}
 .scene.dim-2 .tglow{opacity:.22}
 .scene.off #dark{opacity:.80}
-.scene.off .win-night-dim{opacity:.34}
+.scene.off .win-night-dim{opacity:.42}
 .scene.off .moonfloor{opacity:.22}
 .scene.off .win-refl{opacity:0}
-.scene.off .night-fx{opacity:.9}
+.scene.off .night-fx{opacity:.42}
 .scene.off .tglow{opacity:.34}
 .scene.no-floor .beam-floor,.scene.no-floor #dustFloor,.scene.no-floor .glow-floor,.scene.no-floor .scr-floor{opacity:0!important}
 .scene.no-floor .shade-floor{filter:brightness(.52)}
@@ -1063,10 +1063,10 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
 }
 /* полная адаптация под телефоны (iPhone и Android) */
 @media (hover:none), (pointer:coarse){
-  .fx-grain{display:none}
-  .fx-blend,.fx-blend *{mix-blend-mode:normal!important}
+  .fx-grain,#roomChiaroscuro,.fx-grade{display:none!important}
+  .beam-wrap,#winImg{filter:none!important}
   #leftCurtainG,.scene:not(.sloppy-open) #rightCurtainG{animation:none}
-  .scene{contain:layout paint}
+  #dark,.beam,#dustFloor,#dustGreen,#dustSconce,.glowb,.moonfloor,.win-refl,.win-night-dim,.night-fx,.tglow,#treeLights .tl,.star-halo{transition-duration:.2s!important}
   .sec-obj:hover .so-stage,.dos-botbtn:hover,.pcard:hover,.suit-btn:hover,.ti:hover{transform:none}
   .pcard:hover{transform:translateY(var(--dy,0px)) rotate(var(--rot,0deg))}
 }
@@ -1268,7 +1268,14 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <radialGradient id="winVign" cx=".5" cy=".5" r=".74"><stop offset=".44" stop-color="#050a09" stop-opacity="0"/><stop offset="1" stop-color="#050a09" stop-opacity=".62"/></radialGradient>
       <filter id="winGrade" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.45"/><feColorMatrix type="matrix" values="0.70 0 0 0 0.006  0 0.76 0 0 0.012  0 0 0.74 0 0.009  0 0 0 1 0"/></filter>
       <radialGradient id="nightWinWash" cx="1210" cy="340" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b8d0ff" stop-opacity=".19"/><stop offset=".45" stop-color="#89a8d8" stop-opacity=".09"/><stop offset="1" stop-color="#6080b8" stop-opacity="0"/></radialGradient>
-      <linearGradient id="nightBeamG" x1=".8" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#b8d0ff" stop-opacity=".18"/><stop offset=".38" stop-color="#d4e2ff" stop-opacity=".09"/><stop offset=".7" stop-color="#ffd79e" stop-opacity=".05"/><stop offset="1" stop-color="#b8d0ff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="tgGold" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd36a" stop-opacity=".24"/><stop offset=".55" stop-color="#ffd36a" stop-opacity=".08"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tgRed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".20"/><stop offset=".55" stop-color="#ff5a4a" stop-opacity=".06"/><stop offset="1" stop-color="#ff5a4a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tgBlue" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#6ab8ff" stop-opacity=".22"/><stop offset=".55" stop-color="#6ab8ff" stop-opacity=".07"/><stop offset="1" stop-color="#6ab8ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tgGreen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7dff9a" stop-opacity=".18"/><stop offset=".55" stop-color="#7dff9a" stop-opacity=".06"/><stop offset="1" stop-color="#7dff9a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tgPink" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff9ad5" stop-opacity=".18"/><stop offset=".55" stop-color="#ff9ad5" stop-opacity=".06"/><stop offset="1" stop-color="#ff9ad5" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tgStarRed" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3b30" stop-opacity=".26"/><stop offset=".55" stop-color="#ff3b30" stop-opacity=".08"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tgStarGold" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd36a" stop-opacity=".38"/><stop offset=".55" stop-color="#ffd36a" stop-opacity=".12"/><stop offset="1" stop-color="#ffd36a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="nightBeamG" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#b8d0ff" stop-opacity=".16"/><stop offset=".5" stop-color="#89a8d8" stop-opacity=".07"/><stop offset="1" stop-color="#6080b8" stop-opacity="0"/></radialGradient>
       <linearGradient id="treeFloorRefl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".34" stop-color="#ffd36a"/><stop offset=".68" stop-color="#6ab8ff"/><stop offset="1" stop-color="#7dff9a"/></linearGradient>
       <radialGradient id="mkCutFloor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".96"/><stop offset=".36" stop-color="#000" stop-opacity=".70"/><stop offset=".72" stop-color="#000" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
       <radialGradient id="mkCutGreen" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".94"/><stop offset=".38" stop-color="#000" stop-opacity=".64"/><stop offset=".74" stop-color="#000" stop-opacity=".20"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
@@ -1287,7 +1294,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <radialGradient id="treeGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".45"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
       <filter id="wallTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .018" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 .62"/></filter>
       <filter id="woodTex" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".002 .09" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .12  0 0 0 0 .06  0 0 0 0 .02  0 0 0 -1.4 .8"/></filter>
-      <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><rect x="880" y="70" width="660" height="520" fill="#000"/><g stroke="#fff" stroke-width="14" fill="none"><rect x="880" y="70" width="660" height="520"/><path d="M1100 70v520M1320 70v520M880 200h660"/></g><rect x="866" y="586" width="688" height="18" fill="#fff"/><path d="M824 52h74c-6 200 10 420-8 650h-64c8-230-8-450-2-650z" fill="#fff"/><path id="mkRightCurtain" d="M1522 52h82v650h-74c10-230-14-440-8-650z" fill="#fff"/><rect x="812" y="54" width="800" height="8" rx="4" fill="#fff"/><path d="M916 562 C920 543 946 540 1155 540 C1364 540 1390 543 1394 562 L1394 744 L916 744 Z" fill="#fff"/><path d="M946 554 C942 538 864 540 864 586 C864 615 890 627 900 628 L900 744 L948 744 Z" fill="#fff"/><circle cx="898" cy="586" r="33" fill="#fff"/><path d="M1364 554 C1368 538 1446 540 1446 586 C1446 615 1420 627 1410 628 L1410 744 L1362 744 Z" fill="#fff"/><circle cx="1412" cy="586" r="33" fill="#fff"/><rect x="1426" y="614" width="158" height="154" fill="#fff"/><path d="M1440 614v-36q0-10 9-14v-10h8v10q9 4 9 14v36zM1449 548h8v8h-8z" fill="#fff"/><path d="M1478 614v-32q0-8 8-12v-10h10v10q8 4 8 12v32zM1487 552h8v8h-8z" fill="#fff"/><path d="M1518 614v-38q0-8 8-12v-10h8v10q8 4 8 12v38zM1527 546h8v8h-8z" fill="#fff"/><ellipse id="mkFloor" cx="566" cy="450" rx="450" ry="420" fill="url(#mkCutFloor)"/><ellipse id="mkGreen" cx="842" cy="585" rx="290" ry="250" fill="url(#mkCutGreen)"/><ellipse id="mkSconce" cx="680" cy="255" rx="275" ry="265" fill="url(#mkCutSconce)"/><ellipse id="mkTree" cx="124" cy="715" rx="165" ry="195" fill="url(#mkCutTree)" opacity=".42"/><circle cx="698" cy="512" r="46" fill="#000" opacity=".24"/></mask>
+      <mask id="darkMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900"><rect width="1600" height="900" fill="#fff"/><rect x="880" y="70" width="660" height="520" fill="#000"/><g stroke="#fff" stroke-width="14" fill="none"><rect x="880" y="70" width="660" height="520"/><path d="M1100 70v520M1320 70v520M880 200h660"/></g><rect x="866" y="586" width="688" height="18" fill="#fff"/><path d="M824 52h74c-6 200 10 420-8 650h-64c8-230-8-450-2-650z" fill="#fff"/><path id="mkRightCurtain" d="M1522 52h82v650h-74c10-230-14-440-8-650z" fill="#fff"/><rect x="812" y="54" width="800" height="8" rx="4" fill="#fff"/><path d="M916 562 C920 543 946 540 1155 540 C1364 540 1390 543 1394 562 L1394 744 L916 744 Z" fill="#fff"/><path d="M946 554 C942 538 864 540 864 586 C864 615 890 627 900 628 L900 744 L948 744 Z" fill="#fff"/><circle cx="898" cy="586" r="33" fill="#fff"/><path d="M1364 554 C1368 538 1446 540 1446 586 C1446 615 1420 627 1410 628 L1410 744 L1362 744 Z" fill="#fff"/><circle cx="1412" cy="586" r="33" fill="#fff"/><rect x="1426" y="614" width="158" height="154" fill="#fff"/><path d="M1440 614v-36q0-10 9-14v-10h8v10q9 4 9 14v36zM1449 548h8v8h-8z" fill="#fff"/><path d="M1478 614v-32q0-8 8-12v-10h10v10q8 4 8 12v32zM1487 552h8v8h-8z" fill="#fff"/><path d="M1518 614v-38q0-8 8-12v-10h8v10q8 4 8 12v38zM1527 546h8v8h-8z" fill="#fff"/><ellipse id="mkFloor" cx="566" cy="450" rx="450" ry="420" fill="url(#mkCutFloor)"/><ellipse id="mkGreen" cx="842" cy="585" rx="290" ry="250" fill="url(#mkCutGreen)"/><ellipse id="mkSconce" cx="680" cy="255" rx="275" ry="265" fill="url(#mkCutSconce)"/><ellipse id="mkTree" cx="124" cy="715" rx="165" ry="195" fill="url(#mkCutTree)" opacity=".42"/></mask>
       <linearGradient id="spineSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
       <linearGradient id="walnut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4e2c"/><stop offset="1" stop-color="#4d2e18"/></linearGradient>
       <linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2e1a"/><stop offset=".5" stop-color="#3a2213"/><stop offset="1" stop-color="#24140a"/></linearGradient>
@@ -1854,7 +1861,7 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <g id="gifts"></g>
     </g>
     <!-- свет ламп: мягкие лучи и пыль на каждый светильник -->
-    <g pointer-events="none" filter="url(#soft)">
+    <g class="beam-wrap" pointer-events="none" filter="url(#soft)">
       <path class="beam beam-floor" d="M529 302H603L720 700H412Z" fill="url(#beamG)"/>
       <path class="beam beam-green" d="M812 548H872L900 600H786Z" fill="url(#beamG)" opacity=".76"/>
       <path class="beam beam-sconce" d="M640 134H720L790 360H570Z" fill="url(#beamG)" opacity=".42"/>
@@ -1867,33 +1874,26 @@ html[lang="en"] .zinan .face::before{content:"RECEIPT No. 0417"}
       <circle class="scr-sconce" cx="680" cy="180" r="190" fill="url(#bloomSconce)" style="mix-blend-mode:screen"/>
       <path d="M916 562 C920 543 946 540 1155 540 C1364 540 1390 543 1394 562 L1394 574 C1388 556 1362 553 1155 553 C948 553 922 556 916 574 Z" fill="url(#winRimSofa)" clip-path="url(#sofaBackClip)" style="mix-blend-mode:screen"/>
     </g>
-    <rect width="1600" height="900" class="fx-blend" fill="url(#grade)" opacity=".28" style="mix-blend-mode:soft-light" pointer-events="none"/>
+    <rect width="1600" height="900" class="fx-blend fx-grade" fill="url(#grade)" opacity=".28" style="mix-blend-mode:soft-light" pointer-events="none"/>
     <rect id="dark" width="1600" height="900" fill="#03060f" mask="url(#darkMask)" pointer-events="none"/>
     <g class="night-fx" pointer-events="none">
-      <ellipse cx="1190" cy="360" rx="760" ry="520" fill="url(#nightWinWash)" filter="url(#blur28)"/>
-      <g filter="url(#blur28)">
-        <polygon points="884,78 1094,78 880,860 560,860" fill="url(#nightBeamG)" opacity=".58"/>
-        <polygon points="1106,78 1314,78 1170,880 870,880" fill="url(#nightBeamG)" opacity=".72"/>
-        <polygon points="1326,78 1536,78 1470,880 1180,880" fill="url(#nightBeamG)" opacity=".55"/>
-      </g>
+      <polygon points="884,592 1094,592 940,870 670,870" fill="url(#nightBeamG)" opacity=".55"/>
+      <polygon points="1106,592 1314,592 1210,880 940,880" fill="url(#nightBeamG)" opacity=".68"/>
+      <polygon points="1326,592 1536,592 1490,880 1230,880" fill="url(#nightBeamG)" opacity=".50"/>
       <g id="nightDust"></g>
     </g>
     <g id="treeLights" pointer-events="none">
       <g class="tglow">
-        <g filter="url(#treeAura)">
-          <ellipse cx="116" cy="635" rx="72" ry="50" fill="#ffd36a" opacity=".20"/>
-          <ellipse cx="132" cy="645" rx="64" ry="44" fill="#ff5a4a" opacity=".16"/>
-          <ellipse cx="88" cy="718" rx="82" ry="60" fill="#6ab8ff" opacity=".18"/>
-          <ellipse cx="156" cy="726" rx="80" ry="60" fill="#7dff9a" opacity=".16"/>
-          <ellipse cx="96" cy="796" rx="88" ry="58" fill="#ff9ad5" opacity=".15"/>
-          <ellipse cx="146" cy="804" rx="96" ry="60" fill="#ff5a4a" opacity=".16"/>
-          <ellipse cx="122" cy="808" rx="102" ry="58" fill="#ffd36a" opacity=".18"/>
-          <ellipse cx="130" cy="876" rx="164" ry="30" fill="url(#treeFloorRefl)" opacity=".22"/>
-        </g>
-        <g filter="url(#starAura)">
-          <circle cx="120" cy="546" r="40" fill="#ff3b30" opacity=".22"/>
-          <circle cx="120" cy="546" r="18" fill="#ffd36a" opacity=".34"/>
-        </g>
+        <ellipse cx="116" cy="635" rx="115" ry="82" fill="url(#tgGold)"/>
+        <ellipse cx="132" cy="645" rx="102" ry="72" fill="url(#tgRed)"/>
+        <ellipse cx="88" cy="718" rx="126" ry="92" fill="url(#tgBlue)"/>
+        <ellipse cx="156" cy="726" rx="122" ry="92" fill="url(#tgGreen)"/>
+        <ellipse cx="96" cy="796" rx="132" ry="88" fill="url(#tgPink)"/>
+        <ellipse cx="146" cy="804" rx="142" ry="90" fill="url(#tgRed)"/>
+        <ellipse cx="122" cy="808" rx="148" ry="88" fill="url(#tgGold)"/>
+        <ellipse cx="130" cy="876" rx="176" ry="34" fill="url(#treeFloorRefl)" opacity=".14"/>
+        <circle cx="120" cy="546" r="56" fill="url(#tgStarRed)"/>
+        <circle cx="120" cy="546" r="28" fill="url(#tgStarGold)"/>
       </g>
     </g>
     <g id="dustFloor" pointer-events="none"></g>
